@@ -674,7 +674,7 @@ YY_DECL
 		}
 
 	{
-#line 14 "rules.l"
+#line 15 "rules.l"
 
 
 #line 681 "lex.yy.c"
@@ -736,48 +736,48 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 16 "rules.l"
+#line 17 "rules.l"
 {printf("Comment\n");}
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 17 "rules.l"
+#line 18 "rules.l"
 {printf("decimal value\n"); yylval.number = atoi(yytext); return NUMBER;}
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 18 "rules.l"
+#line 19 "rules.l"
 {printf("hex value\n");}
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 19 "rules.l"
+#line 20 "rules.l"
 {printf("instrction.\n"); sscanf(yytext, "%s", yylval.instruction); return INSTRUCTION;}
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 20 "rules.l"
+#line 21 "rules.l"
 {printf("lable\n");return VARIABLE;}
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 21 "rules.l"
+#line 22 "rules.l"
 {printf("variable\n"); return LABLE;}
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 22 "rules.l"
-{printf("N/a\n");}
+#line 23 "rules.l"
+{printf("N/a\n"); return 0;}
 	YY_BREAK
 case 8:
 /* rule 8 can match eol */
 YY_RULE_SETUP
-#line 23 "rules.l"
-{return 0;}
+#line 24 "rules.l"
+{printf("newline\n");}
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 25 "rules.l"
+#line 26 "rules.l"
 ECHO;
 	YY_BREAK
 #line 784 "lex.yy.c"
@@ -1785,7 +1785,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 25 "rules.l"
+#line 26 "rules.l"
 
 
 yywrap() {return -1;}

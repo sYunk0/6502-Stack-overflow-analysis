@@ -4,6 +4,8 @@
 
 extern int yylex();
 int yyerror(char*);
+
+
 %}
 
 
@@ -22,19 +24,19 @@ int yyerror(char*);
 
 %%
 prog
-    : STMTS
+    : STMTS {printf("Start\n");}
     ;
 
 STMTS    
-    : STMT
-    | STMT STMTS
+    : STMT {printf("single Statement\n");}
+    | STMT '\n' STMTS {printf("double statements\n");}
     ;
 
 STMT    
     : LABLE {printf("Lable1\n");}
     | INSTRUCTION ' ' NUMBER {printf("instruction + number\n");}
     | INSTRUCTION ' ' ADDRESS {printf("instruction + address\n");}
-    | INSTRUCTION ' ' VARIABLE {printf("instruction'%s' + variable\n");}
+    | INSTRUCTION ' ' VARIABLE {printf("instruction'%s' + variable\n",$1);}
     ;
 %%
 
@@ -44,10 +46,12 @@ int yyerror(char* msg)
     return 0;
 }
 
-int main()
+
+int main(int argc, char** argv)
 {
-    printf("String: ");
+    //yyin = fopen(argv[1], "r");
     yyparse();
+    //fclose(yyin);
 
 
     printf("\nDone.\n");

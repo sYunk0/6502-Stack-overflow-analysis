@@ -10,6 +10,7 @@ hexVal [$][0-9a-f]+
 binVal [%][01]+
 decVal [0-9]+
 instruction [A-Z]{3}
+newline \n
 
 %%
 
@@ -19,8 +20,8 @@ instruction [A-Z]{3}
 {instruction} {printf("instrction.\n"); sscanf(yytext, "%s", yylval.instruction); return INSTRUCTION;}
 {text}: {printf("lable\n");return VARIABLE;}
 :{text} {printf("variable\n"); return LABLE;}
-. {printf("N/a\n");}
-\n {return 0;}
+. {printf("N/a\n"); return 0;}
+\n {printf("newline\n");}
 
 %%
 

@@ -75,7 +75,9 @@
 extern int yylex();
 int yyerror(char*);
 
-#line 79 "rules.tab.c"
+
+
+#line 81 "rules.tab.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -111,10 +113,12 @@ enum yysymbol_kind_t
   YYSYMBOL_NUMBER = 5,                     /* NUMBER  */
   YYSYMBOL_INSTRUCTION = 6,                /* INSTRUCTION  */
   YYSYMBOL_ADDRESS = 7,                    /* ADDRESS  */
-  YYSYMBOL_YYACCEPT = 8,                   /* $accept  */
-  YYSYMBOL_prog = 9,                       /* prog  */
-  YYSYMBOL_STMTS = 10,                     /* STMTS  */
-  YYSYMBOL_STMT = 11                       /* STMT  */
+  YYSYMBOL_8_n_ = 8,                       /* '\n'  */
+  YYSYMBOL_9_ = 9,                         /* ' '  */
+  YYSYMBOL_YYACCEPT = 10,                  /* $accept  */
+  YYSYMBOL_prog = 11,                      /* prog  */
+  YYSYMBOL_STMTS = 12,                     /* STMTS  */
+  YYSYMBOL_STMT = 13                       /* STMT  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -440,18 +444,18 @@ union yyalloc
 #endif /* !YYCOPY_NEEDED */
 
 /* YYFINAL -- State number of the termination state.  */
-#define YYFINAL  9
+#define YYFINAL  7
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   6
+#define YYLAST   9
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  8
+#define YYNTOKENS  10
 /* YYNNTS -- Number of nonterminals.  */
 #define YYNNTS  4
 /* YYNRULES -- Number of rules.  */
 #define YYNRULES  8
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  11
+#define YYNSTATES  13
 
 /* YYMAXUTOK -- Last valid token kind.  */
 #define YYMAXUTOK   262
@@ -469,9 +473,9 @@ union yyalloc
 static const yytype_int8 yytranslate[] =
 {
        0,     2,     2,     2,     2,     2,     2,     2,     2,     2,
+       8,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
+       2,     2,     9,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
@@ -501,7 +505,7 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int8 yyrline[] =
 {
-       0,    25,    25,    29,    30,    34,    35,    36,    37
+       0,    27,    27,    31,    32,    36,    37,    38,    39
 };
 #endif
 
@@ -518,7 +522,8 @@ static const char *yysymbol_name (yysymbol_kind_t yysymbol) YY_ATTRIBUTE_UNUSED;
 static const char *const yytname[] =
 {
   "\"end of file\"", "error", "\"invalid token\"", "LABLE", "VARIABLE",
-  "NUMBER", "INSTRUCTION", "ADDRESS", "$accept", "prog", "STMTS", "STMT", YY_NULLPTR
+  "NUMBER", "INSTRUCTION", "ADDRESS", "'\\n'", "' '", "$accept", "prog",
+  "STMTS", "STMT", YY_NULLPTR
 };
 
 static const char *
@@ -528,7 +533,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-5)
+#define YYPACT_NINF (-6)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -542,8 +547,8 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int8 yypact[] =
 {
-      -1,    -5,    -4,     4,    -5,    -1,    -5,    -5,    -5,    -5,
-      -5
+      -1,    -6,    -5,     6,    -6,     0,    -4,    -6,    -1,    -6,
+      -6,    -6,    -6
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -551,14 +556,14 @@ static const yytype_int8 yypact[] =
    means the default is an error.  */
 static const yytype_int8 yydefact[] =
 {
-       0,     5,     0,     0,     2,     3,     8,     6,     7,     1,
-       4
+       0,     5,     0,     0,     2,     3,     0,     1,     0,     8,
+       6,     7,     4
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-      -5,    -5,     1,    -5
+      -6,    -6,     1,    -6
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
@@ -572,32 +577,32 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int8 yytable[] =
 {
-       6,     7,     1,     8,     9,     2,    10
+       9,    10,     1,    11,     6,     2,     7,     0,     8,    12
 };
 
 static const yytype_int8 yycheck[] =
 {
-       4,     5,     3,     7,     0,     6,     5
+       4,     5,     3,     7,     9,     6,     0,    -1,     8,     8
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
    state STATE-NUM.  */
 static const yytype_int8 yystos[] =
 {
-       0,     3,     6,     9,    10,    11,     4,     5,     7,     0,
-      10
+       0,     3,     6,    11,    12,    13,     9,     0,     8,     4,
+       5,     7,    12
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
-       0,     8,     9,    10,    10,    11,    11,    11,    11
+       0,    10,    11,    12,    12,    13,    13,    13,    13
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr2[] =
 {
-       0,     2,     1,     1,     2,     1,     2,     2,     2
+       0,     2,     1,     1,     3,     1,     3,     3,     3
 };
 
 
@@ -1060,32 +1065,50 @@ yyreduce:
   YY_REDUCE_PRINT (yyn);
   switch (yyn)
     {
+  case 2: /* prog: STMTS  */
+#line 27 "rules.y"
+            {printf("Start\n");}
+#line 1072 "rules.tab.c"
+    break;
+
+  case 3: /* STMTS: STMT  */
+#line 31 "rules.y"
+           {printf("single Statement\n");}
+#line 1078 "rules.tab.c"
+    break;
+
+  case 4: /* STMTS: STMT '\n' STMTS  */
+#line 32 "rules.y"
+                      {printf("double statements\n");}
+#line 1084 "rules.tab.c"
+    break;
+
   case 5: /* STMT: LABLE  */
-#line 34 "rules.y"
-            {printf("Lable1\n");}
-#line 1067 "rules.tab.c"
-    break;
-
-  case 6: /* STMT: INSTRUCTION NUMBER  */
-#line 35 "rules.y"
-                         {printf("instruction + number\n");}
-#line 1073 "rules.tab.c"
-    break;
-
-  case 7: /* STMT: INSTRUCTION ADDRESS  */
 #line 36 "rules.y"
-                          {printf("instruction + address\n");}
-#line 1079 "rules.tab.c"
+            {printf("Lable1\n");}
+#line 1090 "rules.tab.c"
     break;
 
-  case 8: /* STMT: INSTRUCTION VARIABLE  */
+  case 6: /* STMT: INSTRUCTION ' ' NUMBER  */
 #line 37 "rules.y"
-                           {printf("instruction + variable\n");}
-#line 1085 "rules.tab.c"
+                             {printf("instruction + number\n");}
+#line 1096 "rules.tab.c"
+    break;
+
+  case 7: /* STMT: INSTRUCTION ' ' ADDRESS  */
+#line 38 "rules.y"
+                              {printf("instruction + address\n");}
+#line 1102 "rules.tab.c"
+    break;
+
+  case 8: /* STMT: INSTRUCTION ' ' VARIABLE  */
+#line 39 "rules.y"
+                               {printf("instruction'%s' + variable\n",(yyvsp[-2].instruction));}
+#line 1108 "rules.tab.c"
     break;
 
 
-#line 1089 "rules.tab.c"
+#line 1112 "rules.tab.c"
 
       default: break;
     }
@@ -1278,7 +1301,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 39 "rules.y"
+#line 41 "rules.y"
 
 
 int yyerror(char* msg)
@@ -1287,10 +1310,12 @@ int yyerror(char* msg)
     return 0;
 }
 
-int main()
+
+int main(int argc, char** argv)
 {
-    printf("String: ");
+    //yyin = fopen(argv[1], "r");
     yyparse();
+    //fclose(yyin);
 
 
     printf("\nDone.\n");
