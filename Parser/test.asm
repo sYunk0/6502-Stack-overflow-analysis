@@ -27,8 +27,8 @@ JOY1 := $4016; 7-Right; 6-Left; 5-Down; 4-Up; 3-Start; 2-Select; 1-B; 0-A; To re
 world: .res 2 ; 2 bytes
 controller_1_input: .res 1; 1 byte for to store the input of controller 1
 in_main_loop: .res 1; 1 byte to store every 256 frames passed
-player_1_y .res 1; 1byte to store the players current Y location, outside of the splrite data
-player_1_x .res 1; 1byte to store the players current X location, outside of the splrite data
+player_1_y: .res 1; 1byte to store the players current Y location, outside of the splrite data
+player_1_x: .res 1; 1byte to store the players current X location, outside of the splrite data
 
 .segment "STARTUP"
 RESET:
@@ -235,11 +235,3 @@ SpriteData_Mario:
 
 
 
-.segment "VECTORS" 
-    ; the three vectors are the non-maskable intuerupt, reset, and 
-    .word V_BLANK ; Non-maskable interupt/ Vblank/ When the screen data should be updated.
-    .word RESET ; The code that should run when the reset button is pressed or the device boots up
-    ; 
-
-.segment "CHARS"
-    .incbin "Crane.chr"

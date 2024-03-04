@@ -1,2 +1,0 @@
-:Start
-LDA 0

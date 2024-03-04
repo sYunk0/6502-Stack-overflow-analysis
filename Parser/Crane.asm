@@ -394,12 +394,3 @@ Sprite_Crane_Head:
 ; |+------- Flip sprite horizontally
 ; +-------- Flip sprite vertically
 
-
-.segment "VECTORS" 
-    ; the three vectors are the non-maskable intuerupt, reset, and 
-    .word V_BLANK ; Non-maskable interupt/ Vblank/ When the screen data should be updated.
-    .word RESET ; The code that should run when the reset button is pressed or the device boots up
-    ; 
-
-.segment "CHARS"
-    .incbin "Crane.chr"

@@ -1,0 +1,136 @@
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+Parse tree.
+Header segment:
+nLines = 10.
+001 |	Variable: PPUCTRL := 8192
+002 |	Variable: PPUMASK := 8193
+003 |	Variable: PPUSTATUS := 8194
+004 |	Variable: OAMADDR := 8195
+005 |	Variable: OAMDATA := 8196
+006 |	Variable: PPUSCROLL := 8197
+007 |	Variable: PPUADDR := 8198
+008 |	Variable: PPUDATA := 8199
+009 |	Variable: OAMDMA := 16404
+010 |	Variable: JOY1 := 16406
+Zero Page segment:
+nLines = 5.
+001 |	Lable: 'world'
+002 |	Lable: 'controller_1_input'
+003 |	Lable: 'in_main_loop'
+004 |	Lable: 'player_1_y'
+005 |	Lable: 'player_1_x'
+Start up segment:
+nLines = 111.
+001 |	Lable: 'RESET'
+002 |	Instruction(SEI)
+003 |	Instruction(CLD)
+004 |	Instruction(LDX): 64
+005 |	Instruction(STX): #16407
+006 |	Instruction(LDX): 255
+007 |	Instruction(TXS)
+008 |	Instruction(INX)
+009 |	Instruction(STX): #PPUCTRL
+010 |	Instruction(STX): #PPUMASK
+011 |	Instruction(STX): #16400
+012 |	Lable: ''
+013 |	Instruction(BIT): #PPUSTATUS
+014 |	Instruction(BPL): :-
+015 |	Instruction(TXA)
+016 |	Lable: 'CLEAR_MEM'
+017 |	Instruction(STA): 0,X
+018 |	Instruction(STA): 256,X
+019 |	Instruction(STA): 768,X
+020 |	Instruction(STA): 1024,X
+021 |	Instruction(STA): 1280,X
+022 |	Instruction(STA): 1536,X
+023 |	Instruction(STA): 1792,X
+024 |	Instruction(LDA): 255
+025 |	Instruction(STA): 512,X
+026 |	Instruction(LDA): 0
+027 |	Instruction(INX)
+028 |	Instruction(BNE): #CLEAR_MEM
+029 |	Lable: ''
+030 |	Instruction(BIT): #PPUSTATUS
+031 |	Instruction(BPL): :-
+032 |	Instruction(LDA): 2
+033 |	Instruction(STA): #OAMDMA
+034 |	Instruction(NOP)
+035 |	Instruction(LDA): 63
+036 |	Instruction(STA): #PPUADDR
+037 |	Instruction(LDA): 0
+038 |	Instruction(STA): #PPUADDR
+039 |	Instruction(LDX): 0
+040 |	Lable: 'LoadPaletes'
+041 |	Instruction(LDA): PaletteData,X
+042 |	Instruction(STA): #PPUDATA
+043 |	Instruction(INX)
+044 |	Instruction(CPX): 32
+045 |	Instruction(BNE): #LoadPaletes
+046 |	Instruction(LDX): 0
+047 |	Lable: 'LoadSprites'
+048 |	Instruction(LDA): SpriteData_Mario,X
+049 |	Instruction(STA): 512,X
+050 |	Instruction(INX)
+051 |	Instruction(CPX): 32
+052 |	Instruction(BNE): #LoadSprites
+053 |	Instruction(CLI)
+054 |	Instruction(LDA): 144
+055 |	Instruction(STA): #PPUCTRL
+056 |	Instruction(LDA): 30
+057 |	Instruction(STA): #PPUMASK
+058 |	Lable: 'WAIT_FOR_V_BLANK'
+059 |	Instruction(LDA): #in_main_loop
+060 |	Instruction(CMP): 0
+061 |	Instruction(BNE): #WAIT_FOR_V_BLANK
+062 |	Lable: 'MAIN_GAME_LOOP'
+063 |	Instruction(LDA): 1
+064 |	Instruction(ORA): #in_main_loop
+065 |	Instruction(STA): #in_main_loop
+066 |	Instruction(JSR): #REFRESH_CONTROLLER_INPUT
+067 |	Instruction(LDA): #controller_1_input
+068 |	Instruction(AND): 4
+069 |	Instruction(BNE): #SPRITE_DOWN
+070 |	Instruction(JMP): #WAIT_FOR_V_BLANK
+071 |	Lable: 'SPRITE_DOWN'
+072 |	Instruction(LDX): 0
+073 |	Lable: ''
+074 |	Instruction(INC): 512,X
+075 |	Instruction(INX)
+076 |	Instruction(INX)
+077 |	Instruction(INX)
+078 |	Instruction(INX)
+079 |	Instruction(CPX): 32
+080 |	Instruction(BNE): :-
+081 |	Instruction(INC): #in_main_loop
+082 |	Instruction(JMP): #WAIT_FOR_V_BLANK
+083 |	Lable: 'REFRESH_CONTROLLER_INPUT'
+084 |	Instruction(PHA)
+085 |	Instruction(LDA): 1
+086 |	Instruction(STA): #JOY1
+087 |	Instruction(LDA): 0
+088 |	Instruction(STA): #JOY1
+089 |	Instruction(LDA): 0
+090 |	Instruction(STA): #controller_1_input
+091 |	Instruction(LDX): 0
+092 |	Lable: 'GET_CONTROLLER_INPUT'
+093 |	Instruction(ASL): #controller_1_input
+094 |	Instruction(LDA): #JOY1
+095 |	Instruction(AND): 1
+096 |	Instruction(ORA): #controller_1_input
+097 |	Instruction(STA): #controller_1_input
+098 |	Instruction(INX)
+099 |	Instruction(CPX): 8
+100 |	Instruction(BNE): #GET_CONTROLLER_INPUT
+101 |	Instruction(PLA)
+102 |	Instruction(RTS)
+103 |	Lable: 'V_BLANK'
+104 |	Instruction(LDA): 2
+105 |	Instruction(STA): #OAMDMA
+106 |	Instruction(NOP)
+107 |	Instruction(LDA): 0
+108 |	Instruction(STA): #in_main_loop
+109 |	Instruction(RTI)
+110 |	Lable: 'PaletteData'
+111 |	Lable: 'SpriteData_Mario'
+
+Done.

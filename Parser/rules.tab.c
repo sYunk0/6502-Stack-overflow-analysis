@@ -71,13 +71,16 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include "parseTree.h"
+#define YYDEBUG 1
 
 extern int yylex();
 int yyerror(char*);
 
+ProgramTree* parseTree;
+char  parseError;
 
-
-#line 81 "rules.tab.c"
+#line 84 "rules.tab.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -112,13 +115,32 @@ enum yysymbol_kind_t
   YYSYMBOL_VARIABLE = 4,                   /* VARIABLE  */
   YYSYMBOL_NUMBER = 5,                     /* NUMBER  */
   YYSYMBOL_INSTRUCTION = 6,                /* INSTRUCTION  */
-  YYSYMBOL_ADDRESS = 7,                    /* ADDRESS  */
-  YYSYMBOL_8_n_ = 8,                       /* '\n'  */
-  YYSYMBOL_9_ = 9,                         /* ' '  */
-  YYSYMBOL_YYACCEPT = 10,                  /* $accept  */
-  YYSYMBOL_prog = 11,                      /* prog  */
-  YYSYMBOL_STMTS = 12,                     /* STMTS  */
-  YYSYMBOL_STMT = 13                       /* STMT  */
+  YYSYMBOL_LITERAL = 7,                    /* LITERAL  */
+  YYSYMBOL_WHITESPACE = 8,                 /* WHITESPACE  */
+  YYSYMBOL_NEWLINE = 9,                    /* NEWLINE  */
+  YYSYMBOL_COMMENT = 10,                   /* COMMENT  */
+  YYSYMBOL_EMPTY_LABLE = 11,               /* EMPTY_LABLE  */
+  YYSYMBOL_COMMA = 12,                     /* COMMA  */
+  YYSYMBOL_STRING = 13,                    /* STRING  */
+  YYSYMBOL_ASSIGN = 14,                    /* ASSIGN  */
+  YYSYMBOL_SEGMENT = 15,                   /* SEGMENT  */
+  YYSYMBOL_BYTE = 16,                      /* BYTE  */
+  YYSYMBOL_RESERVE = 17,                   /* RESERVE  */
+  YYSYMBOL_X = 18,                         /* X  */
+  YYSYMBOL_Y = 19,                         /* Y  */
+  YYSYMBOL_PLUS = 20,                      /* PLUS  */
+  YYSYMBOL_MINUS = 21,                     /* MINUS  */
+  YYSYMBOL_YYACCEPT = 22,                  /* $accept  */
+  YYSYMBOL_prog = 23,                      /* prog  */
+  YYSYMBOL_STMTS = 24,                     /* STMTS  */
+  YYSYMBOL_STMT = 25,                      /* STMT  */
+  YYSYMBOL_INSTRUCTION_SET = 26,           /* INSTRUCTION_SET  */
+  YYSYMBOL_ASSIGNMENT = 27,                /* ASSIGNMENT  */
+  YYSYMBOL_KEYWORD_BYTE = 28,              /* KEYWORD_BYTE  */
+  YYSYMBOL_BYTE_EXTENSION = 29,            /* BYTE_EXTENSION  */
+  YYSYMBOL_KEYWORD_RESERVE = 30,           /* KEYWORD_RESERVE  */
+  YYSYMBOL_KEYWORD_SEGMENT = 31,           /* KEYWORD_SEGMENT  */
+  YYSYMBOL_POSITION_LABLE = 32             /* POSITION_LABLE  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -444,21 +466,21 @@ union yyalloc
 #endif /* !YYCOPY_NEEDED */
 
 /* YYFINAL -- State number of the termination state.  */
-#define YYFINAL  7
+#define YYFINAL  26
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   9
+#define YYLAST   41
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  10
+#define YYNTOKENS  22
 /* YYNNTS -- Number of nonterminals.  */
-#define YYNNTS  4
+#define YYNNTS  11
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  8
+#define YYNRULES  34
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  13
+#define YYNSTATES  48
 
 /* YYMAXUTOK -- Last valid token kind.  */
-#define YYMAXUTOK   262
+#define YYMAXUTOK   276
 
 
 /* YYTRANSLATE(TOKEN-NUM) -- Symbol number corresponding to TOKEN-NUM
@@ -473,9 +495,9 @@ union yyalloc
 static const yytype_int8 yytranslate[] =
 {
        0,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       8,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
-       2,     2,     9,     2,     2,     2,     2,     2,     2,     2,
+       2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
+       2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
@@ -498,14 +520,18 @@ static const yytype_int8 yytranslate[] =
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     2,     2,     2,     2,
        2,     2,     2,     2,     2,     2,     1,     2,     3,     4,
-       5,     6,     7
+       5,     6,     7,     8,     9,    10,    11,    12,    13,    14,
+      15,    16,    17,    18,    19,    20,    21
 };
 
 #if YYDEBUG
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int8 yyrline[] =
 {
-       0,    27,    27,    31,    32,    36,    37,    38,    39
+       0,    37,    37,    41,    42,    43,    44,    48,    49,    50,
+      51,    52,    53,    57,    58,    59,    60,    62,    63,    65,
+      66,    67,    68,    69,    70,    74,    78,    79,    80,    84,
+      85,    89,    93,    97,    98
 };
 #endif
 
@@ -522,8 +548,11 @@ static const char *yysymbol_name (yysymbol_kind_t yysymbol) YY_ATTRIBUTE_UNUSED;
 static const char *const yytname[] =
 {
   "\"end of file\"", "error", "\"invalid token\"", "LABLE", "VARIABLE",
-  "NUMBER", "INSTRUCTION", "ADDRESS", "'\\n'", "' '", "$accept", "prog",
-  "STMTS", "STMT", YY_NULLPTR
+  "NUMBER", "INSTRUCTION", "LITERAL", "WHITESPACE", "NEWLINE", "COMMENT",
+  "EMPTY_LABLE", "COMMA", "STRING", "ASSIGN", "SEGMENT", "BYTE", "RESERVE",
+  "X", "Y", "PLUS", "MINUS", "$accept", "prog", "STMTS", "STMT",
+  "INSTRUCTION_SET", "ASSIGNMENT", "KEYWORD_BYTE", "BYTE_EXTENSION",
+  "KEYWORD_RESERVE", "KEYWORD_SEGMENT", "POSITION_LABLE", YY_NULLPTR
 };
 
 static const char *
@@ -533,7 +562,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-6)
+#define YYPACT_NINF (-11)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -547,8 +576,11 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int8 yypact[] =
 {
-      -1,    -6,    -5,     6,    -6,     0,    -4,    -6,    -1,    -6,
-      -6,    -6,    -6
+      -3,   -11,     5,    16,    -3,    -4,     9,    15,    17,   -11,
+     -11,   -11,   -11,   -11,   -11,   -11,    18,    13,   -10,    21,
+      20,   -11,    17,   -11,    22,   -11,   -11,     1,    27,   -11,
+      10,    31,    32,    12,   -11,   -11,    33,   -11,   -11,   -11,
+     -11,   -11,   -11,   -11,   -11,   -11,    22,   -11
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -556,20 +588,25 @@ static const yytype_int8 yypact[] =
    means the default is an error.  */
 static const yytype_int8 yydefact[] =
 {
-       0,     5,     0,     0,     2,     3,     0,     1,     0,     8,
-       6,     7,     4
+       0,    34,     0,    24,     0,     0,     0,     0,     2,     3,
+       8,     9,    10,    11,    12,     7,    33,     0,    21,    19,
+       0,    23,     5,    32,    27,    26,     1,     6,     0,    25,
+       0,     0,     0,     0,    22,    20,     0,    28,     4,    31,
+      15,    16,    17,    18,    13,    14,    29,    30
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int8 yypgoto[] =
 {
-      -6,    -6,     1,    -6
+     -11,   -11,    35,    14,   -11,   -11,   -11,    -6,   -11,   -11,
+     -11
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
 static const yytype_int8 yydefgoto[] =
 {
-       0,     3,     4,     5
+       0,     7,     8,     9,    10,    11,    12,    37,    13,    14,
+      15
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -577,32 +614,49 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_int8 yytable[] =
 {
-       9,    10,     1,    11,     6,     2,     7,     0,     8,    12
+       1,     2,    30,     3,     1,     2,     4,     3,    16,    23,
+      31,    32,     5,     6,    24,    26,     5,     6,    29,    17,
+      18,    19,    25,    20,    34,    35,    27,    21,    40,    41,
+      44,    45,    39,    33,    36,    28,    42,    43,    46,    22,
+      47,    38
 };
 
 static const yytype_int8 yycheck[] =
 {
-       4,     5,     3,     7,     9,     6,     0,    -1,     8,     8
+       3,     4,    12,     6,     3,     4,     9,     6,     3,    13,
+      20,    21,    15,    16,     5,     0,    15,    16,     5,    14,
+       4,     5,    13,     7,     4,     5,     9,    11,    18,    19,
+      18,    19,     5,    12,    12,    17,     5,     5,     5,     4,
+      46,    27
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
    state STATE-NUM.  */
 static const yytype_int8 yystos[] =
 {
-       0,     3,     6,    11,    12,    13,     9,     0,     8,     4,
-       5,     7,    12
+       0,     3,     4,     6,     9,    15,    16,    23,    24,    25,
+      26,    27,    28,    30,    31,    32,     3,    14,     4,     5,
+       7,    11,    24,    13,     5,    13,     0,     9,    17,     5,
+      12,    20,    21,    12,     4,     5,    12,    29,    25,     5,
+      18,    19,     5,     5,    18,    19,     5,    29
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
-       0,    10,    11,    12,    12,    13,    13,    13,    13
+       0,    22,    23,    24,    24,    24,    24,    25,    25,    25,
+      25,    25,    25,    26,    26,    26,    26,    26,    26,    26,
+      26,    26,    26,    26,    26,    27,    28,    28,    28,    29,
+      29,    30,    31,    32,    32
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr2[] =
 {
-       0,     2,     1,     1,     3,     1,     3,     3,     3
+       0,     2,     1,     1,     3,     2,     2,     1,     1,     1,
+       1,     1,     1,     4,     4,     4,     4,     4,     4,     2,
+       3,     2,     3,     2,     1,     3,     2,     2,     3,     2,
+       3,     4,     2,     2,     1
 };
 
 
@@ -1065,50 +1119,158 @@ yyreduce:
   YY_REDUCE_PRINT (yyn);
   switch (yyn)
     {
-  case 2: /* prog: STMTS  */
-#line 27 "rules.y"
-            {printf("Start\n");}
-#line 1072 "rules.tab.c"
-    break;
-
   case 3: /* STMTS: STMT  */
-#line 31 "rules.y"
-           {printf("single Statement\n");}
-#line 1078 "rules.tab.c"
+#line 41 "rules.y"
+                            {addStatement(parseTree,(yyvsp[0].stmt));}
+#line 1126 "rules.tab.c"
     break;
 
-  case 4: /* STMTS: STMT '\n' STMTS  */
-#line 32 "rules.y"
-                      {printf("double statements\n");}
-#line 1084 "rules.tab.c"
+  case 4: /* STMTS: STMTS NEWLINE STMT  */
+#line 42 "rules.y"
+                            {addStatement(parseTree,(yyvsp[0].stmt));}
+#line 1132 "rules.tab.c"
     break;
 
-  case 5: /* STMT: LABLE  */
-#line 36 "rules.y"
-            {printf("Lable1\n");}
-#line 1090 "rules.tab.c"
+  case 7: /* STMT: POSITION_LABLE  */
+#line 48 "rules.y"
+                        {(yyval.stmt) = createStatementFromLabel((yyvsp[0].lb));}
+#line 1138 "rules.tab.c"
     break;
 
-  case 6: /* STMT: INSTRUCTION ' ' NUMBER  */
-#line 37 "rules.y"
-                             {printf("instruction + number\n");}
-#line 1096 "rules.tab.c"
+  case 8: /* STMT: INSTRUCTION_SET  */
+#line 49 "rules.y"
+                        {(yyval.stmt) = createStatementFromInstruction((yyvsp[0].inst));}
+#line 1144 "rules.tab.c"
     break;
 
-  case 7: /* STMT: INSTRUCTION ' ' ADDRESS  */
-#line 38 "rules.y"
-                              {printf("instruction + address\n");}
-#line 1102 "rules.tab.c"
+  case 9: /* STMT: ASSIGNMENT  */
+#line 50 "rules.y"
+                        {(yyval.stmt)=createStatementFromVariable((yyvsp[0].var));}
+#line 1150 "rules.tab.c"
     break;
 
-  case 8: /* STMT: INSTRUCTION ' ' VARIABLE  */
-#line 39 "rules.y"
-                               {printf("instruction'%s' + variable\n",(yyvsp[-2].instruction));}
-#line 1108 "rules.tab.c"
+  case 10: /* STMT: KEYWORD_BYTE  */
+#line 51 "rules.y"
+                        {(yyval.stmt)=NULL;}
+#line 1156 "rules.tab.c"
+    break;
+
+  case 11: /* STMT: KEYWORD_RESERVE  */
+#line 52 "rules.y"
+                        {(yyval.stmt)=createStatementFromLabel((yyvsp[0].lb));}
+#line 1162 "rules.tab.c"
+    break;
+
+  case 12: /* STMT: KEYWORD_SEGMENT  */
+#line 53 "rules.y"
+                        {(yyval.stmt)=NULL; nextSegment(parseTree,(yyvsp[0].name));}
+#line 1168 "rules.tab.c"
+    break;
+
+  case 13: /* INSTRUCTION_SET: INSTRUCTION NUMBER COMMA X  */
+#line 57 "rules.y"
+                                            {(yyval.inst)=createInstruction_number_X((yyvsp[-3].instruction),(yyvsp[-2].number));}
+#line 1174 "rules.tab.c"
+    break;
+
+  case 14: /* INSTRUCTION_SET: INSTRUCTION NUMBER COMMA Y  */
+#line 58 "rules.y"
+                                            {(yyval.inst)=createInstruction_number_Y((yyvsp[-3].instruction),(yyvsp[-2].number));}
+#line 1180 "rules.tab.c"
+    break;
+
+  case 15: /* INSTRUCTION_SET: INSTRUCTION VARIABLE COMMA X  */
+#line 59 "rules.y"
+                                            {(yyval.inst)=createInstruction_variable_X((yyvsp[-3].instruction),(yyvsp[-2].name));}
+#line 1186 "rules.tab.c"
+    break;
+
+  case 16: /* INSTRUCTION_SET: INSTRUCTION VARIABLE COMMA Y  */
+#line 60 "rules.y"
+                                            {(yyval.inst)=createInstruction_variable_Y((yyvsp[-3].instruction),(yyvsp[-2].name));}
+#line 1192 "rules.tab.c"
+    break;
+
+  case 17: /* INSTRUCTION_SET: INSTRUCTION VARIABLE PLUS NUMBER  */
+#line 62 "rules.y"
+                                           {(yyval.inst)=createInstruction_relative_plus((yyvsp[-3].instruction),(yyvsp[-2].name),(yyvsp[0].number));}
+#line 1198 "rules.tab.c"
+    break;
+
+  case 18: /* INSTRUCTION_SET: INSTRUCTION VARIABLE MINUS NUMBER  */
+#line 63 "rules.y"
+                                            {(yyval.inst)=createInstruction_relative_minus((yyvsp[-3].instruction),(yyvsp[-2].name),(yyvsp[0].number));}
+#line 1204 "rules.tab.c"
+    break;
+
+  case 19: /* INSTRUCTION_SET: INSTRUCTION NUMBER  */
+#line 65 "rules.y"
+                                    {(yyval.inst) = createInstruction_number((yyvsp[-1].instruction),(yyvsp[0].number));}
+#line 1210 "rules.tab.c"
+    break;
+
+  case 20: /* INSTRUCTION_SET: INSTRUCTION LITERAL NUMBER  */
+#line 66 "rules.y"
+                                    {(yyval.inst)=createInstruction_literal((yyvsp[-2].instruction),(yyvsp[0].number));}
+#line 1216 "rules.tab.c"
+    break;
+
+  case 21: /* INSTRUCTION_SET: INSTRUCTION VARIABLE  */
+#line 67 "rules.y"
+                                    {(yyval.inst)=createInstruction_variable_number((yyvsp[-1].instruction),(yyvsp[0].name));}
+#line 1222 "rules.tab.c"
+    break;
+
+  case 22: /* INSTRUCTION_SET: INSTRUCTION LITERAL VARIABLE  */
+#line 68 "rules.y"
+                                    {(yyval.inst)=createInstruction_variable_literal((yyvsp[-2].instruction),(yyvsp[0].name));}
+#line 1228 "rules.tab.c"
+    break;
+
+  case 23: /* INSTRUCTION_SET: INSTRUCTION EMPTY_LABLE  */
+#line 69 "rules.y"
+                                    {(yyval.inst)=createInstruction_variable_literal((yyvsp[-1].instruction),(yyvsp[0].name));}
+#line 1234 "rules.tab.c"
+    break;
+
+  case 24: /* INSTRUCTION_SET: INSTRUCTION  */
+#line 70 "rules.y"
+                                    {(yyval.inst)=createInstruction((yyvsp[0].instruction));}
+#line 1240 "rules.tab.c"
+    break;
+
+  case 25: /* ASSIGNMENT: VARIABLE ASSIGN NUMBER  */
+#line 74 "rules.y"
+                             {(yyval.var) = createVariable((yyvsp[-2].name),(yyvsp[0].number));}
+#line 1246 "rules.tab.c"
+    break;
+
+  case 31: /* KEYWORD_RESERVE: VARIABLE LABLE RESERVE NUMBER  */
+#line 89 "rules.y"
+                                    {(yyval.lb) = createLabel((yyvsp[-3].name));}
+#line 1252 "rules.tab.c"
+    break;
+
+  case 32: /* KEYWORD_SEGMENT: SEGMENT STRING  */
+#line 93 "rules.y"
+                        {strcpy((yyval.name),(yyvsp[0].name));}
+#line 1258 "rules.tab.c"
+    break;
+
+  case 33: /* POSITION_LABLE: VARIABLE LABLE  */
+#line 97 "rules.y"
+                        {(yyval.lb) = createLabel((yyvsp[-1].name));}
+#line 1264 "rules.tab.c"
+    break;
+
+  case 34: /* POSITION_LABLE: LABLE  */
+#line 98 "rules.y"
+                        {(yyval.lb) = createLabel("");}
+#line 1270 "rules.tab.c"
     break;
 
 
-#line 1112 "rules.tab.c"
+#line 1274 "rules.tab.c"
 
       default: break;
     }
@@ -1301,23 +1463,32 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 41 "rules.y"
+#line 100 "rules.y"
 
 
 int yyerror(char* msg)
 {
+    parseError = 1;
     printf("Error: %s\n",msg);
     return 0;
 }
 
 
+
 int main(int argc, char** argv)
 {
+    parseError = 0;
+    parseTree = createProgramTree();
+    //yydebug = YYDEBUG;
     //yyin = fopen(argv[1], "r");
     yyparse();
     //fclose(yyin);
 
-
+    printParseTree(parseTree);
+    if(parseError)
+    {
+        printf("Error while parsing file.");
+    }
     printf("\nDone.\n");
     return 0;
 }

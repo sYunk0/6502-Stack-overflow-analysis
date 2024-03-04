@@ -58,7 +58,21 @@ extern int yydebug;
     VARIABLE = 259,                /* VARIABLE  */
     NUMBER = 260,                  /* NUMBER  */
     INSTRUCTION = 261,             /* INSTRUCTION  */
-    ADDRESS = 262                  /* ADDRESS  */
+    LITERAL = 262,                 /* LITERAL  */
+    WHITESPACE = 263,              /* WHITESPACE  */
+    NEWLINE = 264,                 /* NEWLINE  */
+    COMMENT = 265,                 /* COMMENT  */
+    EMPTY_LABLE = 266,             /* EMPTY_LABLE  */
+    COMMA = 267,                   /* COMMA  */
+    STRING = 268,                  /* STRING  */
+    ASSIGN = 269,                  /* ASSIGN  */
+    SEGMENT = 270,                 /* SEGMENT  */
+    BYTE = 271,                    /* BYTE  */
+    RESERVE = 272,                 /* RESERVE  */
+    X = 273,                       /* X  */
+    Y = 274,                       /* Y  */
+    PLUS = 275,                    /* PLUS  */
+    MINUS = 276                    /* MINUS  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -67,13 +81,17 @@ extern int yydebug;
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 13 "rules.y"
+#line 16 "rules.y"
 
     int number;
-    char name[20];
+    char name[50];
     char instruction[4];
+    struct Instruction* inst;
+    struct Statement* stmt;
+    struct Lable* lb;
+    struct Variable* var;
 
-#line 77 "rules.tab.h"
+#line 95 "rules.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;
