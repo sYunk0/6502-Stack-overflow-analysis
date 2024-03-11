@@ -88,7 +88,7 @@ union YYSTYPE
     char instruction[4];
     struct Instruction* inst;
     struct Statement* stmt;
-    struct Lable* lb;
+    struct Label* lb;
     struct Variable* var;
 
 #line 95 "rules.tab.h"

@@ -14,9 +14,6 @@ These instructions are limited to “Pull accumulator from stack”(PLA), “Pul
 Our analysis works over the "STARTUP" segment of the parsed code.
 The first step is the generations of the flows for each statement.
 
-The flows of the statements are built by first enumerating over each label.(An error occurs if named labels are defined more than once.)
-The Instructions with a label above them are given that label. 
-
 
 
 Built using Flex/Bison in C with a WSL enviroment.

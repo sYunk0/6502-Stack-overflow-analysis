@@ -1,12 +1,13 @@
-#ifndef PARSE_TREE_H
-#define PARSE_TREE_H
+#define MAX_NAME_STRING_SIZE 30
+#ifndef PARSE_TREE_H_
+#define PARSE_TREE_H_
 
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 
 #define DEBUG_OUPUT 0
-#endif
+
 
 typedef struct Instruction
 {
@@ -23,34 +24,37 @@ typedef struct Instruction
     8 = abs_y,var
     9 = relative plus
     10 = relative minus
+    */
+    char type;
+    /*
     #format
     1 = arithmetic
     2 = stack push
     3 = stack pop
     4 = subroutine
     5 = return
-    6 = jump
-    7 = no logic
+    6 = branch
+    7 = jump
+    8 = no logic
     */
-    char type;
     char format;
     char name[4];
-    char address[30];
+    char address[MAX_NAME_STRING_SIZE];
 
     char X_or_Y;// 0 if x, 1 if y
     int value;
 
 }Instruction;
 
-typedef struct Lable
+typedef struct Label
 {
     int num;
-    char name[30];
-}Lable;
+    char name[MAX_NAME_STRING_SIZE];
+}Label;
 
 typedef struct Variable
 {
-    char name[30];
+    char name[MAX_NAME_STRING_SIZE];
     int value;
 }Variable;
 
@@ -62,7 +66,7 @@ typedef struct Statement
     */
     int type;
     Instruction *inst; 
-    Lable *lb;
+    Label *lb;
     Variable *var;
     int order;
 }Statement;
@@ -98,8 +102,9 @@ char getInstructionType(char inst[])
     PLP PLA = 3
     BRK JSR = 4
     RTS RTI = 5
-    JMP BCC BCS BEQ BMI BNE BPL BVC BVS = 6
-    CLC CLI CLV SEC SED SEI = 7
+    JMP = 6
+    BCC BCS BEQ BMI BNE BPL BVC BVS = 7
+    CLC CLI CLV SEC SED SEI = 8
     arithmetic = 1
     */
     if(strcmp(inst,"PHP") == 0 || strcmp(inst,"PHA") == 0 )
@@ -119,8 +124,11 @@ char getInstructionType(char inst[])
     {
         return 5;
     }
-    else if (strcmp(inst,"JMP") == 0
-         || strcmp(inst,"BCC") == 0
+    else if (strcmp(inst,"JMP") == 0)
+    {
+        return 6;
+    }
+    else if(strcmp(inst,"BCC") == 0
          || strcmp(inst,"BCS") == 0
          || strcmp(inst,"BEQ") == 0
          || strcmp(inst,"BMI") == 0
@@ -129,7 +137,7 @@ char getInstructionType(char inst[])
          || strcmp(inst,"BVC") == 0
          || strcmp(inst,"BVS") == 0)
     {
-        return 6;
+        return 7;
     }
     else if (strcmp(inst,"CLC") == 0 
         || strcmp(inst,"CLI") == 0  
@@ -139,7 +147,7 @@ char getInstructionType(char inst[])
         || strcmp(inst,"SEI") == 0  
         || strcmp(inst,"NOP") == 0)
     {
-        return 7;
+        return 8;
     }
     else
     {
@@ -333,11 +341,11 @@ Instruction* createInstruction(char inst[])
     return temp;
 }
 
-Lable* createLabel(char name[20])
+Label* createLabel(char name[20])
 {
-    Lable* temp = (Lable*)(malloc(1 * sizeof(Lable)));
+    Label* temp = (Label*)(malloc(1 * sizeof(Label)));
     strcpy(temp->name,name);
-    temp->num = 0;
+    temp->num = -1;
     if(DEBUG_OUPUT)  printf("Label(%s):'%s'.\n",temp->name,name);
     return temp;
 }
@@ -353,7 +361,7 @@ Variable* createVariable(char name[], int val)
 
 }
 
-Statement* createStatementFromLabel(Lable* lb)
+Statement* createStatementFromLabel(Label* lb)
 {
     Statement* temp = (Statement*)(malloc(1 * sizeof(Statement)));
     temp->type = 1;
@@ -505,37 +513,37 @@ void printInstruction(Instruction* inst)
     switch (inst->format)
     {
     case 0://address
-        printf("\tInstruction(%s): %d\n",inst->name,inst->value);
+        printf("Instruction(%s): %d\n",inst->name,inst->value);
         break;
     case 1://variable address type
-        printf("\tInstruction(%s): %s\n",inst->name,inst->address);
+        printf("Instruction(%s): %s\n",inst->name,inst->address);
         break;
     case 2://numeric
-        printf("\tInstruction(%s): #%d\n",inst->name,inst->value);
+        printf("Instruction(%s): #%d\n",inst->name,inst->value);
         break;
     case 3://var numeric
-        printf("\tInstruction(%s): #%s\n",inst->name,inst->address);
+        printf("Instruction(%s): #%s\n",inst->name,inst->address);
         break;
     case 5://abs_x,number
-        printf("\tInstruction(%s): %d,X\n",inst->name,inst->value);
+        printf("Instruction(%s): %d,X\n",inst->name,inst->value);
         break;
     case 6://abs_x,var
-        printf("\tInstruction(%s): %s,X\n",inst->name,inst->address);
+        printf("Instruction(%s): %s,X\n",inst->name,inst->address);
         break;
     case 7://abs_y,number
-        printf("\tInstruction(%s): %d,Y,\n",inst->name,inst->value);
+        printf("Instruction(%s): %d,Y,\n",inst->name,inst->value);
         break;
     case 8://vabs_y,var
-        printf("\tInstruction(%s): %s,Y\n",inst->name,inst->address);
+        printf("Instruction(%s): %s,Y\n",inst->name,inst->address);
         break;
     case 9://relative plus
-        printf("\tInstruction(%s): %s+%d\n",inst->name,inst->address,inst->value);
+        printf("Instruction(%s): %s+%d\n",inst->name,inst->address,inst->value);
         break;
     case 10://relative minus
-        printf("\tInstruction(%s): %s-%d\n",inst->name,inst->address,inst->value);
+        printf("Instruction(%s): %s-%d\n",inst->name,inst->address,inst->value);
         break;
     default:
-        printf("\tInstruction(%s)\n",inst->name);
+        printf("Instruction(%s)\n",inst->name);
     
         break;
     }
@@ -544,19 +552,27 @@ void printInstruction(Instruction* inst)
         
 }
 
-void printLable(Lable* lb)
-{
-    printf("\tLable: '%s'\n",lb->name);
+void printLable(Label* lb)
+{   
+    if(strlen(lb->name) == 0)
+    {
+        printf("Label: #%d\n",lb->num);
+    }
+    else
+    {
+        printf("Label: '%s'\n",lb->name);
+    }
 }
 
 void printVariable(Variable *var)
 {
-    printf("\tVariable: %s := %d\n",var->name,var->value);
+    printf("Variable: %s := %d\n",var->name,var->value);
 }
 
 void printStatement(Statement* stmt)
 {
-    printf("%03d |",stmt->order);
+   
+    printf("%03d |\t",stmt->order);
     switch (stmt->type)
     {
     case 0:
@@ -603,22 +619,24 @@ void printParseTree(ProgramTree* prgm)
     
 }
 
-void freeLabel(Lable* lb)
+void freeLabel(Label* lb)
 {
-    free(lb->name);
+    //free(lb->name);
     free(lb);
 }
 
 void freeInstruction(Instruction* inst)
 {
-    free(inst->name);
-    free(inst->address);
+
+    //free(inst->name);
+    //free(inst->address);
+    
     free(inst);
 }
 
 void freeVariable(Variable* var)
 {
-    free(var->name);
+    //free(var->name);
     free(var);
 }
 
@@ -652,6 +670,7 @@ void freeStatmentChain(statementChain* stmts)
 }
 
 
+#endif
 
 
 

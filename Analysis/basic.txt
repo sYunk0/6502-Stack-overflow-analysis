@@ -21,7 +21,7 @@ variable2: .res 1; This will reserve that many bytes in the zeropage section of 
 
 LDA #3 ;comment behind an instruction
 STA 3 
-START:;comment behind a lable
+START:  ;comment behind a lable
 ;Only specific commands can be used.
 
     LDX #$ff
@@ -29,5 +29,32 @@ START:;comment behind a lable
     PHA
     LDA #constant_value
     PLA 
-    
+    JSR SUBROUTINE_1
     JMP START;
+
+
+
+SUBROUTINE_1:
+    LDA #1  ;load A with the value of 1
+    PHA     ;Push A to the stack
+    SBC #4  ; subract 4 from A with carry
+
+    BCC BRANCH_1    ;Branch if the carry flag is 0(no overflow)
+    PLA ;Pull A from stack
+    JSR LOOP1
+    RTS ;Return from subroutine.
+
+BRANCH_1:
+    
+    PLA;pull A from stack
+    TAX ;transfer A to X
+    INX ;Increment X
+    RTS ;Return from subroutine.
+
+
+LOOP1:
+    LDX #10
+:
+    DEX ;decrement X
+    BNE :-;Branch if not empty to the empty label above.
+    RTS

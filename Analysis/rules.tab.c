@@ -72,6 +72,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "parseTree.h"
+#include "analysis.h"
 #define YYDEBUG 1
 
 extern int yylex();
@@ -80,7 +81,7 @@ int yyerror(char*);
 ProgramTree* parseTree;
 char  parseError;
 
-#line 84 "rules.tab.c"
+#line 85 "rules.tab.c"
 
 # ifndef YY_CAST
 #  ifdef __cplusplus
@@ -528,10 +529,10 @@ static const yytype_int8 yytranslate[] =
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int8 yyrline[] =
 {
-       0,    37,    37,    41,    42,    43,    44,    48,    49,    50,
-      51,    52,    53,    57,    58,    59,    60,    62,    63,    65,
-      66,    67,    68,    69,    70,    74,    78,    79,    80,    84,
-      85,    89,    93,    97,    98
+       0,    38,    38,    42,    43,    44,    45,    49,    50,    51,
+      52,    53,    54,    58,    59,    60,    61,    63,    64,    66,
+      67,    68,    69,    70,    71,    75,    79,    80,    81,    85,
+      86,    90,    94,    98,    99
 };
 #endif
 
@@ -1120,157 +1121,157 @@ yyreduce:
   switch (yyn)
     {
   case 3: /* STMTS: STMT  */
-#line 41 "rules.y"
+#line 42 "rules.y"
                             {addStatement(parseTree,(yyvsp[0].stmt));}
-#line 1126 "rules.tab.c"
+#line 1127 "rules.tab.c"
     break;
 
   case 4: /* STMTS: STMTS NEWLINE STMT  */
-#line 42 "rules.y"
+#line 43 "rules.y"
                             {addStatement(parseTree,(yyvsp[0].stmt));}
-#line 1132 "rules.tab.c"
+#line 1133 "rules.tab.c"
     break;
 
   case 7: /* STMT: POSITION_LABLE  */
-#line 48 "rules.y"
+#line 49 "rules.y"
                         {(yyval.stmt) = createStatementFromLabel((yyvsp[0].lb));}
-#line 1138 "rules.tab.c"
+#line 1139 "rules.tab.c"
     break;
 
   case 8: /* STMT: INSTRUCTION_SET  */
-#line 49 "rules.y"
+#line 50 "rules.y"
                         {(yyval.stmt) = createStatementFromInstruction((yyvsp[0].inst));}
-#line 1144 "rules.tab.c"
+#line 1145 "rules.tab.c"
     break;
 
   case 9: /* STMT: ASSIGNMENT  */
-#line 50 "rules.y"
+#line 51 "rules.y"
                         {(yyval.stmt)=createStatementFromVariable((yyvsp[0].var));}
-#line 1150 "rules.tab.c"
+#line 1151 "rules.tab.c"
     break;
 
   case 10: /* STMT: KEYWORD_BYTE  */
-#line 51 "rules.y"
+#line 52 "rules.y"
                         {(yyval.stmt)=NULL;}
-#line 1156 "rules.tab.c"
+#line 1157 "rules.tab.c"
     break;
 
   case 11: /* STMT: KEYWORD_RESERVE  */
-#line 52 "rules.y"
+#line 53 "rules.y"
                         {(yyval.stmt)=createStatementFromLabel((yyvsp[0].lb));}
-#line 1162 "rules.tab.c"
+#line 1163 "rules.tab.c"
     break;
 
   case 12: /* STMT: KEYWORD_SEGMENT  */
-#line 53 "rules.y"
+#line 54 "rules.y"
                         {(yyval.stmt)=NULL; nextSegment(parseTree,(yyvsp[0].name));}
-#line 1168 "rules.tab.c"
+#line 1169 "rules.tab.c"
     break;
 
   case 13: /* INSTRUCTION_SET: INSTRUCTION NUMBER COMMA X  */
-#line 57 "rules.y"
+#line 58 "rules.y"
                                             {(yyval.inst)=createInstruction_number_X((yyvsp[-3].instruction),(yyvsp[-2].number));}
-#line 1174 "rules.tab.c"
+#line 1175 "rules.tab.c"
     break;
 
   case 14: /* INSTRUCTION_SET: INSTRUCTION NUMBER COMMA Y  */
-#line 58 "rules.y"
+#line 59 "rules.y"
                                             {(yyval.inst)=createInstruction_number_Y((yyvsp[-3].instruction),(yyvsp[-2].number));}
-#line 1180 "rules.tab.c"
+#line 1181 "rules.tab.c"
     break;
 
   case 15: /* INSTRUCTION_SET: INSTRUCTION VARIABLE COMMA X  */
-#line 59 "rules.y"
+#line 60 "rules.y"
                                             {(yyval.inst)=createInstruction_variable_X((yyvsp[-3].instruction),(yyvsp[-2].name));}
-#line 1186 "rules.tab.c"
+#line 1187 "rules.tab.c"
     break;
 
   case 16: /* INSTRUCTION_SET: INSTRUCTION VARIABLE COMMA Y  */
-#line 60 "rules.y"
+#line 61 "rules.y"
                                             {(yyval.inst)=createInstruction_variable_Y((yyvsp[-3].instruction),(yyvsp[-2].name));}
-#line 1192 "rules.tab.c"
+#line 1193 "rules.tab.c"
     break;
 
   case 17: /* INSTRUCTION_SET: INSTRUCTION VARIABLE PLUS NUMBER  */
-#line 62 "rules.y"
+#line 63 "rules.y"
                                            {(yyval.inst)=createInstruction_relative_plus((yyvsp[-3].instruction),(yyvsp[-2].name),(yyvsp[0].number));}
-#line 1198 "rules.tab.c"
+#line 1199 "rules.tab.c"
     break;
 
   case 18: /* INSTRUCTION_SET: INSTRUCTION VARIABLE MINUS NUMBER  */
-#line 63 "rules.y"
+#line 64 "rules.y"
                                             {(yyval.inst)=createInstruction_relative_minus((yyvsp[-3].instruction),(yyvsp[-2].name),(yyvsp[0].number));}
-#line 1204 "rules.tab.c"
+#line 1205 "rules.tab.c"
     break;
 
   case 19: /* INSTRUCTION_SET: INSTRUCTION NUMBER  */
-#line 65 "rules.y"
+#line 66 "rules.y"
                                     {(yyval.inst) = createInstruction_number((yyvsp[-1].instruction),(yyvsp[0].number));}
-#line 1210 "rules.tab.c"
+#line 1211 "rules.tab.c"
     break;
 
   case 20: /* INSTRUCTION_SET: INSTRUCTION LITERAL NUMBER  */
-#line 66 "rules.y"
+#line 67 "rules.y"
                                     {(yyval.inst)=createInstruction_literal((yyvsp[-2].instruction),(yyvsp[0].number));}
-#line 1216 "rules.tab.c"
+#line 1217 "rules.tab.c"
     break;
 
   case 21: /* INSTRUCTION_SET: INSTRUCTION VARIABLE  */
-#line 67 "rules.y"
+#line 68 "rules.y"
                                     {(yyval.inst)=createInstruction_variable_number((yyvsp[-1].instruction),(yyvsp[0].name));}
-#line 1222 "rules.tab.c"
+#line 1223 "rules.tab.c"
     break;
 
   case 22: /* INSTRUCTION_SET: INSTRUCTION LITERAL VARIABLE  */
-#line 68 "rules.y"
+#line 69 "rules.y"
                                     {(yyval.inst)=createInstruction_variable_literal((yyvsp[-2].instruction),(yyvsp[0].name));}
-#line 1228 "rules.tab.c"
+#line 1229 "rules.tab.c"
     break;
 
   case 23: /* INSTRUCTION_SET: INSTRUCTION EMPTY_LABLE  */
-#line 69 "rules.y"
+#line 70 "rules.y"
                                     {(yyval.inst)=createInstruction_variable_literal((yyvsp[-1].instruction),(yyvsp[0].name));}
-#line 1234 "rules.tab.c"
+#line 1235 "rules.tab.c"
     break;
 
   case 24: /* INSTRUCTION_SET: INSTRUCTION  */
-#line 70 "rules.y"
+#line 71 "rules.y"
                                     {(yyval.inst)=createInstruction((yyvsp[0].instruction));}
-#line 1240 "rules.tab.c"
+#line 1241 "rules.tab.c"
     break;
 
   case 25: /* ASSIGNMENT: VARIABLE ASSIGN NUMBER  */
-#line 74 "rules.y"
+#line 75 "rules.y"
                              {(yyval.var) = createVariable((yyvsp[-2].name),(yyvsp[0].number));}
-#line 1246 "rules.tab.c"
+#line 1247 "rules.tab.c"
     break;
 
   case 31: /* KEYWORD_RESERVE: VARIABLE LABLE RESERVE NUMBER  */
-#line 89 "rules.y"
+#line 90 "rules.y"
                                     {(yyval.lb) = createLabel((yyvsp[-3].name));}
-#line 1252 "rules.tab.c"
+#line 1253 "rules.tab.c"
     break;
 
   case 32: /* KEYWORD_SEGMENT: SEGMENT STRING  */
-#line 93 "rules.y"
+#line 94 "rules.y"
                         {strcpy((yyval.name),(yyvsp[0].name));}
-#line 1258 "rules.tab.c"
+#line 1259 "rules.tab.c"
     break;
 
   case 33: /* POSITION_LABLE: VARIABLE LABLE  */
-#line 97 "rules.y"
+#line 98 "rules.y"
                         {(yyval.lb) = createLabel((yyvsp[-1].name));}
-#line 1264 "rules.tab.c"
+#line 1265 "rules.tab.c"
     break;
 
   case 34: /* POSITION_LABLE: LABLE  */
-#line 98 "rules.y"
-                        {(yyval.lb) = createLabel("");}
-#line 1270 "rules.tab.c"
+#line 99 "rules.y"
+                        {(yyval.lb) = createLabel(":");}
+#line 1271 "rules.tab.c"
     break;
 
 
-#line 1274 "rules.tab.c"
+#line 1275 "rules.tab.c"
 
       default: break;
     }
@@ -1463,7 +1464,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 100 "rules.y"
+#line 101 "rules.y"
 
 
 int yyerror(char* msg)
@@ -1484,10 +1485,19 @@ int main(int argc, char** argv)
     yyparse();
     //fclose(yyin);
 
-    printParseTree(parseTree);
+    //printParseTree(parseTree);
     if(parseError)
     {
         printf("Error while parsing file.");
+    }
+    else
+    {
+        //Rest of the analysis code;
+        int size = 0;
+        LabeledStatement **analysis_stmts = buildProgramBlocks(parseTree,&size);
+        printf("\n");
+        printLabeledStatements(analysis_stmts,size);
+        freeLabeledStatements(analysis_stmts,size);
     }
     printf("\nDone.\n");
     return 0;

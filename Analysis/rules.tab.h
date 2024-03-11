@@ -81,14 +81,14 @@ extern int yydebug;
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 16 "rules.y"
+#line 17 "rules.y"
 
     int number;
     char name[50];
     char instruction[4];
     struct Instruction* inst;
     struct Statement* stmt;
-    struct Lable* lb;
+    struct Label* lb;
     struct Variable* var;
 
 #line 95 "rules.tab.h"

@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "parseTree.h"
+#include "analysis.h"
 #define YYDEBUG 1
 
 extern int yylex();
@@ -19,7 +20,7 @@ char  parseError;
     char instruction[4];
     struct Instruction* inst;
     struct Statement* stmt;
-    struct Lable* lb;
+    struct Label* lb;
     struct Variable* var;
 }
 
@@ -95,7 +96,7 @@ KEYWORD_SEGMENT
 
 POSITION_LABLE
     : VARIABLE LABLE    {$$ = createLabel($1);}
-    | LABLE             {$$ = createLabel("");}
+    | LABLE             {$$ = createLabel(":");}
     ;
 %%
 
@@ -117,10 +118,19 @@ int main(int argc, char** argv)
     yyparse();
     //fclose(yyin);
 
-    printParseTree(parseTree);
+    //printParseTree(parseTree);
     if(parseError)
     {
         printf("Error while parsing file.");
+    }
+    else
+    {
+        //Rest of the analysis code;
+        int size = 0;
+        LabeledStatement **analysis_stmts = buildProgramBlocks(parseTree,&size);
+        printf("\n");
+        printLabeledStatements(analysis_stmts,size);
+        freeLabeledStatements(analysis_stmts,size);
     }
     printf("\nDone.\n");
     return 0;

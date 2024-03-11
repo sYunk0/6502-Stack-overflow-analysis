@@ -38,10 +38,10 @@ typedef struct Instruction
 
 }Instruction;
 
-typedef struct Lable
+typedef struct Label
 {
     char name[30];
-}Lable;
+}Label;
 
 typedef struct Variable
 {
@@ -57,7 +57,7 @@ typedef struct Statement
     */
     int type;
     Instruction *inst; 
-    Lable *lb;
+    Label *lb;
     Variable *var;
     int order;
 }Statement;
@@ -328,9 +328,9 @@ Instruction* createInstruction(char inst[])
     return temp;
 }
 
-Lable* createLabel(char name[20])
+Label* createLabel(char name[20])
 {
-    Lable* temp = (Lable*)(malloc(1 * sizeof(Lable)));
+    Label* temp = (Label*)(malloc(1 * sizeof(Label)));
     strcpy(temp->name,name);
     
     if(DEBUG_OUPUT)  printf("Label(%s):'%s'.\n",temp->name,name);
@@ -348,7 +348,7 @@ Variable* createVariable(char name[], int val)
 
 }
 
-Statement* createStatementFromLabel(Lable* lb)
+Statement* createStatementFromLabel(Label* lb)
 {
     Statement* temp = (Statement*)(malloc(1 * sizeof(Statement)));
     temp->type = 1;
@@ -545,7 +545,7 @@ void printInstruction(Instruction* inst)
         
 }
 
-void printLable(Lable* lb)
+void printLable(Label* lb)
 {
     printf("\tLable: '%s'\n",lb->name);
 }
