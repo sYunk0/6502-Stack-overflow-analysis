@@ -3,7 +3,7 @@
 Parser and Unparser for the NES 6502 assembly language.
 
 
-Built using Flex/Bison in C.
+Built using Flex/Bison in C with a WSL enviroment.
 main parser file can be compiled via the command:
 
 `sh comp.sh`
