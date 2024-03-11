@@ -354,6 +354,8 @@ Statement* createStatementFromLabel(Lable* lb)
     temp->type = 1;
     temp->lb = lb;
     temp->order = 0;
+    temp->inst = NULL;
+    temp->var = NULL;
     if(DEBUG_OUPUT)  printf("Statement(%d).\n",temp->type);
     return temp;
 }
@@ -364,6 +366,8 @@ Statement* createStatementFromInstruction(Instruction* inst)
     temp->type = 0;
     temp->inst = inst;
     temp->order = 0;
+    temp->lb = NULL;
+    temp->var = NULL;
     if(DEBUG_OUPUT)  printf("Statement from instruction(%d).\n",temp->type);
     return temp;
 }
@@ -374,6 +378,8 @@ Statement* createStatementFromVariable(Variable* var)
     temp->type = 2;
     temp->var = var;
     temp->order = 0;
+    temp->lb = NULL;
+    temp->inst = NULL;
     if(DEBUG_OUPUT)  printf("Statement from Variable(%d).\n",temp->type);
     return temp;
 }
@@ -597,6 +603,3 @@ void printParseTree(ProgramTree* prgm)
     printSegment(prgm->startup);
     
 }
-
-
-

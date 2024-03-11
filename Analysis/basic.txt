@@ -10,7 +10,7 @@
 ; this is the zeropage address section.
 ; the zero page is a location where variables can be accessed an extra clock cycle early.
 ; convention dictates that this is where program variables are assigned.
-
+constant_value := 1 ;constants are defined as such
 
 variable1: .res 2 ; The format is <lable>: .res <number of bytes to reserve>
 variable2: .res 1; This will reserve that many bytes in the zeropage section of RAM.
@@ -19,12 +19,15 @@ variable2: .res 1; This will reserve that many bytes in the zeropage section of 
 ;This is the code section
 ;This segment will have its own offset in the binarys.
 
-LDA 3 ;comment behind an instruction
-STA #3 
+LDA #3 ;comment behind an instruction
+STA 3 
 START:;comment behind a lable
 ;Only specific commands can be used.
 
     LDX #$ff
     STX %00001100
     PHA
+    LDA #constant_value
+    PLA 
+    
     JMP START;
