@@ -341,7 +341,7 @@ Instruction* createInstruction(char inst[])
     return temp;
 }
 
-Label* createLabel(char name[20])
+Label* createLabel(char name[MAX_NAME_STRING_SIZE])
 {
     Label* temp = (Label*)(malloc(1 * sizeof(Label)));
     strcpy(temp->name,name);

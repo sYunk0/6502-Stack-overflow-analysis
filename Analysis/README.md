@@ -3,24 +3,28 @@
 Static analysis for the NES 6502 assembly language.
 This tool will scan the file and perform a flow analysis of stack instrutions to detect where the stack may be pushed or popped un-uniformly.
 We ask the question:
-    "For each program point, what are the possible ratios of stack pushes to stack pops?"
+    "For each program point, what are the possible user defined labels that can lead to this point?"
 
-We define a stack push as any instruction that pushes data to the stack and increments the stack pointer. 
-These instructions are limited to “Push accumulator to stack”(PHA), “Push processor status to stack”(PHP), “Jump to subroutine”(JSR), and “Break for interrupt”(BRK).
+The code builds an AST of the instructions and paired labels.
+We compute the Reaching Labels Analysis and print it to console or to files denoted with the `.out` extension.
 
-We define a stack pull as any instruction that pulls data from the stack and decrements the stack pointer. 
-These instructions are limited to “Pull accumulator from stack”(PLA), “Pull processor status from stack”(PLP), “return from subroutine”(RTS), and “Return from interrupt”(RTI).
-
-Our analysis works over the "STARTUP" segment of the parsed code.
-The first step is the generations of the flows for each statement.
-
+Once the Reaching Labels Analysis is output, we compute the labels that can be returned to by a RTS instruction.
+We do this by finding all the JSR calls and their associated labels, this is our subroutine labels set.
+We extract our Reaching Labels analysis for the entry to all RTS instructions and print the intersection of this with our subroutine labels.
+The effect is to get a set of RTS instructions and the JSR labels than can the given RTS instruction can return to.
 
 
+# Running the code.
 Built using Flex/Bison in C with a WSL enviroment.
 main parser file can be compiled via the command:
 
 `sh comp.sh`
 
-
 File can be input with the piping opertor(<).
 
+
+# Example files
+Three example files have been given along with their outputs after running through the program:
+- `basic.txt` with output file `basic.out`
+- `test.asm` with output file `test.out`
+- `crane.asm` with output file `crane.out`

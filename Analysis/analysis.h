@@ -9,6 +9,7 @@
 #define DEBUG_PSEUDOFLOW 0
 #define DEBUG_ANALYSIS 0
 #define DEBUG_REMOVE_EMPTY_LABELS 0
+#define DEBUG_RTS_INTERSECTION 0
 
 /*
 create a lookup for all variables and labels
@@ -212,14 +213,27 @@ char inLableChain(LabelChain* lbs, char name[MAX_NAME_STRING_SIZE])
     return 0;
 }
 
+/*
+compares two Labels for equivalence.
+returns 1 if name and number are equal
+else, return 0
+*/
 char cmpLabels(Label* lb1, Label* lb2)
 {
-    if((lb1->num != -1) && (lb1->num == lb2->num))//compare the numbers
+    //printf("4\n");
+    if(lb1 == NULL || lb2 == NULL)
+    {
+        //printf("5\n");
+        return 0;//no match if null
+    }
+    else if((lb1->num != -1) && (lb1->num == lb2->num))//compare the numbers
     {   
+        //printf("6\n");
         return 1;
     }
     else if(lb1->num == -1)
     {
+        //printf("7\n");
         if(strcmp(lb1->name,lb2->name) == 0)
         {
             return 1;
@@ -728,6 +742,7 @@ void removeIndexLabels(LabelChain **programPoints, int size)
         }
     }
 }
+
 /*
 For each program point, what are all possible labels that can lead to that point?
 
@@ -826,11 +841,180 @@ void printReachingLabelsAnswer(LabeledStatement **stmts, LabelChain **programPoi
     }
 }
 
+/*
+Return the set of labels that are called by a JSR instruction
+*/
+LabelChain* getSubroutineLabels(LabeledStatement **stmts, int size)
+{
+    if(DEBUG_RTS_INTERSECTION)printf("\tgeting subroutine labels\n");
+    LabelChain* subroutines = NULL;
+    LabelChain* temp = NULL;
+    for(int i = 0; i < size; i++)
+    {
+        
+        if(stmts[i]->inst->type == 4) //if JSR
+        {
+            if(DEBUG_RTS_INTERSECTION)printf("\t\tStatements %d is a JSR\n",i);
+            if(subroutines == NULL)
+            {
+                if(DEBUG_RTS_INTERSECTION)printf("\t\t\tCurrent list is NULL\n");
+                subroutines = newLabelChain(createLabel(stmts[i]->inst->address));
+                temp = subroutines;
+            }
+            else//subroutines != NULL
+            {
+                if(DEBUG_RTS_INTERSECTION)printf("\t\t\tCurrent list not NULL\n");
+                temp->next = newLabelChain(createLabel(stmts[i]->inst->address));
+            }
+        }
+    }
+    return subroutines;
+}
 
+void intersectLabelChain(LabelChain *source,LabelChain **programPoints, int pointToIntersect)
+{
+    if(DEBUG_RTS_INTERSECTION)printf("\t\t\tIntersecting labels.\n");
+    if(source == NULL)
+    {
+        if(DEBUG_RTS_INTERSECTION)printf("\t\t\tSource is empty set.\n");
+        //return empty set
+        freeLableChain(programPoints[pointToIntersect]);
+        programPoints[pointToIntersect] = NULL;
+    }
+    else if(programPoints[pointToIntersect] != NULL)
+    {
+        if(DEBUG_RTS_INTERSECTION)printf("\t\t\tNeither is empty.\n");
+        LabelChain *root,*temp,*source_root;
+        root = programPoints[pointToIntersect];
+        temp = root;
+        source_root = source;
+        char exists;
+        //intersect to find the true root
+        if(DEBUG_RTS_INTERSECTION)printf("\t\t\tFinding true root.\n");
+        while(root != NULL)
+        {
+            source = source_root;
+            exists = 0;
+            
+            if(DEBUG_RTS_INTERSECTION)printf("\t\t\t\tLooping over source.\n");
+            while(source!=NULL)
+            {
+                if(cmpLabels(source->lb,root->lb))
+                {
+                    exists = 1;
+                    source = NULL; //exit the loop
+                    //find a commonality between the two linked lists.
+                    //make that commonality the true root.
+                    if(DEBUG_RTS_INTERSECTION)printf("\t\t\t\tFound True root.\n");
+                }
+                else
+                {
+                    source = source->next;
+                }
+            }
+            if(exists)
+            {
+                if(DEBUG_RTS_INTERSECTION)printf("\t\t\tCementing True root.\n");
+                programPoints[pointToIntersect] = root;
+                root = NULL;
+            }
+            else
+            {
+                if(DEBUG_RTS_INTERSECTION)printf("\t\t\tremoving root node.\n");
+                temp = root;
+                root = root->next;
+                //free(temp);
+                if(root == NULL)
+                {
+                    programPoints[pointToIntersect] = NULL;
+                }
+            }
+        }
+        //at this point programPoints[pointToIntersect] is either a good intersection to start at or its null
+        if(programPoints[pointToIntersect] != NULL)
+        {
+            if(DEBUG_RTS_INTERSECTION)printf("\t\t\tintersecting rest of set.\n");
+            source = source_root;
+            root = programPoints[pointToIntersect];
+            temp = root;
+            while(root->next!=NULL)
+            {
+                if(DEBUG_RTS_INTERSECTION)printf("\t\t\t\tLooping over source.\n");
+                source = source_root;
+                exists = 0;
+                //printf("0\n");
+                while(source!=NULL)
+                {
+                    //printf("1\n");
+                    if(cmpLabels(source->lb,root->next->lb) == 1)
+                    {
+                        if(DEBUG_RTS_INTERSECTION)printf("\t\t\t\t\t\tfound existance.\n");
+                        //not an intersection, delete temp->next
+                        exists = 1;
+                        source = NULL; // end the loop
+                    }
+                    else
+                    {
+                        //printf("2\n");
+                        source = source->next;
+                    }
+                    //printf("3\n");
+                }
+                //printf("4\n");
+                if(exists == 0)
+                {
+                    if(DEBUG_RTS_INTERSECTION)printf("\t\t\t\t\tno existance removing node.\n");
+                    temp = root->next;
+                    root->next = root->next->next;
+                    //free(temp);
+                }
+                else
+                {
+                    
+                    //printf("5\n");
+                    root = root->next;
+                }
+                //printf("6\n");
+            }
+            //printf("7\n");
+        }
+        else if(DEBUG_RTS_INTERSECTION)printf("\t\t\t\tgiven point is already empty set.\n");
+        //else is already an empty set.
+    }
+    else if(DEBUG_RTS_INTERSECTION)printf("\t\t\tdest is empty set.\n");
+    //else (already is empty set.)
+}
 
-
-
-
+void printSubroutineCallsToReturnTo(LabeledStatement **stmts, LabelChain **programPoints, int sizeOfStatements)
+{
+    if(DEBUG_RTS_INTERSECTION)printf("Getting RTS return labels.\n");
+    LabelChain* subroutines = getSubroutineLabels(stmts,sizeOfStatements);
+    if(DEBUG_RTS_INTERSECTION)
+    {
+        printf("subroutine labels are:\n");
+        printLabelChain(subroutines);
+    }
+    LabelChain **canReturnTo = (LabelChain **)(malloc(1 * sizeof(LabelChain *)));
+    canReturnTo[0] = NULL;
+    for (int i = 0; i < sizeOfStatements; i++)
+    {
+        if(stmts[i]->inst->type == 5)
+        {
+            printf("RTS instruction at line %d can return to:\n\t",i);
+            copyLableChain(programPoints[2*i],canReturnTo,0);//copy over the labels
+            if(DEBUG_RTS_INTERSECTION)printf("\tIntersecting.\n");
+            intersectLabelChain(subroutines,canReturnTo,0);
+            if(canReturnTo[0] == NULL)
+            {
+                printf("{}\n");
+            }
+            else
+            {
+                printLabelChain(canReturnTo[0]);
+            }
+        }
+    }
+}
 
 
 

@@ -1,0 +1,88 @@
+                                                                                                                                                          
+Performing Reaching Labels Analysis
+Printing Results
+
+Reaching Labels:
+Instruction(LDA): #3
+	RL_entry(0) = {}
+	RL_exit(1) = {}
+Instruction(STA): 3
+	RL_entry(2) = {}
+	RL_exit(3) = {}
+Instruction(LDX): #255
+	RL_entry(4) = 'START', 
+	RL_exit(5) = 'START', 
+Instruction(STX): 12
+	RL_entry(6) = 'START', 
+	RL_exit(7) = 'START', 
+Instruction(PHA)
+	RL_entry(8) = 'START', 
+	RL_exit(9) = 'START', 
+Instruction(LDA): #constant_value
+	RL_entry(10) = 'START', 
+	RL_exit(11) = 'START', 
+Instruction(PLA)
+	RL_entry(12) = 'START', 
+	RL_exit(13) = 'START', 
+Instruction(JSR): SUBROUTINE_1
+	RL_entry(14) = 'START', 
+	RL_exit(15) = 'START', 
+Instruction(JMP): START
+	RL_entry(16) = 'START', 
+	RL_exit(17) = 'START', 
+Instruction(LDA): #1
+	RL_entry(18) = 'START', 
+	RL_exit(19) = 'START', 'SUBROUTINE_1', 
+Instruction(PHA)
+	RL_entry(20) = 'START', 'SUBROUTINE_1', 
+	RL_exit(21) = 'START', 'SUBROUTINE_1', 
+Instruction(SBC): #4
+	RL_entry(22) = 'START', 'SUBROUTINE_1', 
+	RL_exit(23) = 'START', 'SUBROUTINE_1', 
+Instruction(BCC): BRANCH_1
+	RL_entry(24) = 'START', 'SUBROUTINE_1', 
+	RL_exit(25) = 'START', 'SUBROUTINE_1', 
+Instruction(PLA)
+	RL_entry(26) = 'START', 'SUBROUTINE_1', 
+	RL_exit(27) = 'START', 'SUBROUTINE_1', 
+Instruction(JSR): LOOP1
+	RL_entry(28) = 'START', 'SUBROUTINE_1', 
+	RL_exit(29) = 'START', 'SUBROUTINE_1', 
+Instruction(RTS)
+	RL_entry(30) = 'START', 'SUBROUTINE_1', 
+	RL_exit(31) = {}
+Instruction(PLA)
+	RL_entry(32) = 'START', 'SUBROUTINE_1', 
+	RL_exit(33) = 'START', 'SUBROUTINE_1', 'BRANCH_1', 
+Instruction(TAX)
+	RL_entry(34) = 'START', 'SUBROUTINE_1', 'BRANCH_1', 
+	RL_exit(35) = 'START', 'SUBROUTINE_1', 'BRANCH_1', 
+Instruction(INX)
+	RL_entry(36) = 'START', 'SUBROUTINE_1', 'BRANCH_1', 
+	RL_exit(37) = 'START', 'SUBROUTINE_1', 'BRANCH_1', 
+Instruction(RTS)
+	RL_entry(38) = 'START', 'SUBROUTINE_1', 'BRANCH_1', 
+	RL_exit(39) = {}
+Instruction(LDX): #10
+	RL_entry(40) = 'START', 'SUBROUTINE_1', 
+	RL_exit(41) = 'START', 'SUBROUTINE_1', 'LOOP1', 
+Instruction(DEX)
+	RL_entry(42) = 'START', 'SUBROUTINE_1', 'LOOP1', ':', 
+	RL_exit(43) = 'START', 'SUBROUTINE_1', 'LOOP1', ':', 
+Instruction(BNE): #:-
+	RL_entry(44) = 'START', 'SUBROUTINE_1', 'LOOP1', ':', 
+	RL_exit(45) = 'START', 'SUBROUTINE_1', 'LOOP1', ':', 
+Instruction(RTS)
+	RL_entry(46) = 'START', 'SUBROUTINE_1', 'LOOP1', ':', 
+	RL_exit(47) = {}
+
+
+RTS return to labels:
+RTS instruction at line 15 can return to:
+	'SUBROUTINE_1', 
+RTS instruction at line 19 can return to:
+	'SUBROUTINE_1', 
+RTS instruction at line 23 can return to:
+	'SUBROUTINE_1', 'LOOP1', 
+
+Done.

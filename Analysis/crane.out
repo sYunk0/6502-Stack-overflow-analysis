@@ -1,0 +1,625 @@
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+Performing Reaching Labels Analysis
+Printing Results
+
+Reaching Labels:
+Instruction(SEI)
+	RL_entry(0) = {}
+	RL_exit(1) = 'RESET', 
+Instruction(CLD)
+	RL_entry(2) = 'RESET', 
+	RL_exit(3) = 'RESET', 
+Instruction(LDX): #64
+	RL_entry(4) = 'RESET', 
+	RL_exit(5) = 'RESET', 
+Instruction(STX): 16407
+	RL_entry(6) = 'RESET', 
+	RL_exit(7) = 'RESET', 
+Instruction(LDX): #255
+	RL_entry(8) = 'RESET', 
+	RL_exit(9) = 'RESET', 
+Instruction(TXS)
+	RL_entry(10) = 'RESET', 
+	RL_exit(11) = 'RESET', 
+Instruction(INX)
+	RL_entry(12) = 'RESET', 
+	RL_exit(13) = 'RESET', 
+Instruction(STX): PPUCTRL
+	RL_entry(14) = 'RESET', 
+	RL_exit(15) = 'RESET', 
+Instruction(STX): PPUMASK
+	RL_entry(16) = 'RESET', 
+	RL_exit(17) = 'RESET', 
+Instruction(STX): 16400
+	RL_entry(18) = 'RESET', 
+	RL_exit(19) = 'RESET', 
+Instruction(BIT): PPUSTATUS
+	RL_entry(20) = 'RESET', ':', 
+	RL_exit(21) = 'RESET', ':', 
+Instruction(BPL): #:-
+	RL_entry(22) = 'RESET', ':', 
+	RL_exit(23) = 'RESET', ':', 
+Instruction(TXA)
+	RL_entry(24) = 'RESET', ':', 
+	RL_exit(25) = 'RESET', ':', 
+Instruction(STA): 0,X
+	RL_entry(26) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(27) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 256,X
+	RL_entry(28) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(29) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 768,X
+	RL_entry(30) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(31) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 1024,X
+	RL_entry(32) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(33) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 1280,X
+	RL_entry(34) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(35) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 1536,X
+	RL_entry(36) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(37) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 1792,X
+	RL_entry(38) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(39) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDA): #255
+	RL_entry(40) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(41) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 512,X
+	RL_entry(42) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(43) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDA): #0
+	RL_entry(44) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(45) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(INX)
+	RL_entry(46) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(47) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(BNE): CLEAR_MEM
+	RL_entry(48) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(49) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(BIT): PPUSTATUS
+	RL_entry(50) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(51) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(BPL): #:-
+	RL_entry(52) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(53) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDA): #2
+	RL_entry(54) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(55) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): OAMDMA
+	RL_entry(56) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(57) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(NOP)
+	RL_entry(58) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(59) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDA): #63
+	RL_entry(60) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(61) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): PPUADDR
+	RL_entry(62) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(63) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDA): #0
+	RL_entry(64) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(65) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): PPUADDR
+	RL_entry(66) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(67) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDX): #0
+	RL_entry(68) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(69) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDA): PaletteData,X
+	RL_entry(70) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+	RL_exit(71) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+Instruction(STA): PPUDATA
+	RL_entry(72) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+	RL_exit(73) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+Instruction(INX)
+	RL_entry(74) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+	RL_exit(75) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+Instruction(CPX): #32
+	RL_entry(76) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+	RL_exit(77) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+Instruction(BNE): LoadPaletes
+	RL_entry(78) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+	RL_exit(79) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+Instruction(LDX): #0
+	RL_entry(80) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+	RL_exit(81) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+Instruction(LDA): Sprite_Crane_Head,X
+	RL_entry(82) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(83) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(STA): 512,X
+	RL_entry(84) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(85) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(INX)
+	RL_entry(86) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(87) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(CPX): #8
+	RL_entry(88) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(89) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(BNE): LoadSprites
+	RL_entry(90) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(91) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(LDA): Sprite_Crane_Head+0
+	RL_entry(92) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(93) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(STA): player_1_y
+	RL_entry(94) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(95) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(LDA): Sprite_Crane_Head+3
+	RL_entry(96) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(97) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(STA): player_1_x
+	RL_entry(98) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(99) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(CLI)
+	RL_entry(100) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(101) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(LDA): #144
+	RL_entry(102) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(103) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(STA): PPUCTRL
+	RL_entry(104) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(105) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(LDA): #30
+	RL_entry(106) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(107) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(STA): PPUMASK
+	RL_entry(108) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(109) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(LDA): in_main_loop
+	RL_entry(110) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(111) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(CMP): #0
+	RL_entry(112) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(113) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BNE): WAIT_FOR_V_BLANK
+	RL_entry(114) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(115) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): #1
+	RL_entry(116) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(117) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(ORA): in_main_loop
+	RL_entry(118) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(119) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): in_main_loop
+	RL_entry(120) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(121) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): claw_movement_flags
+	RL_entry(122) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(123) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BNE): LOWWER_CRANE
+	RL_entry(124) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(125) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(JSR): REFRESH_CONTROLLER_INPUT
+	RL_entry(126) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(127) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): controller_1_input
+	RL_entry(128) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(129) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(AND): #Button_right
+	RL_entry(130) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(131) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BEQ): #:+
+	RL_entry(132) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(133) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): player_1_x
+	RL_entry(134) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(135) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(CMP): #240
+	RL_entry(136) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(137) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BEQ): #:+
+	RL_entry(138) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(139) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(INC): player_1_x
+	RL_entry(140) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(141) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): controller_1_input
+	RL_entry(142) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(143) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(AND): #Button_left
+	RL_entry(144) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(145) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BEQ): #:+
+	RL_entry(146) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(147) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): player_1_x
+	RL_entry(148) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(149) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(CMP): #16
+	RL_entry(150) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(151) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BEQ): #:+
+	RL_entry(152) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(153) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(DEC): player_1_x
+	RL_entry(154) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(155) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): controller_1_input
+	RL_entry(156) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(157) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(AND): #Button_down
+	RL_entry(158) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(159) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BEQ): DRAW_CRANE_HEAD
+	RL_entry(160) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(161) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): claw_movement_flags
+	RL_entry(162) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(163) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(ORA): #128
+	RL_entry(164) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(165) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): claw_movement_flags
+	RL_entry(166) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(167) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(JSR): MOVE_CRANE_HEAD_DOWN
+	RL_entry(168) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(169) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): player_1_y
+	RL_entry(170) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(171) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 512
+	RL_entry(172) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(173) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): player_1_x
+	RL_entry(174) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(175) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 515
+	RL_entry(176) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(177) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): player_1_y
+	RL_entry(178) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(179) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 516
+	RL_entry(180) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(181) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(CLC)
+	RL_entry(182) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(183) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(ADC): #7
+	RL_entry(184) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(185) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 520
+	RL_entry(186) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(187) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): #2
+	RL_entry(188) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(189) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 517
+	RL_entry(190) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(191) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): #3
+	RL_entry(192) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(193) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 521
+	RL_entry(194) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(195) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): #0
+	RL_entry(196) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(197) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 518
+	RL_entry(198) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(199) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 522
+	RL_entry(200) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(201) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): player_1_x
+	RL_entry(202) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(203) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(CLC)
+	RL_entry(204) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(205) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(SBC): #7
+	RL_entry(206) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(207) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 519
+	RL_entry(208) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(209) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 523
+	RL_entry(210) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(211) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): player_1_y
+	RL_entry(212) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(213) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 524
+	RL_entry(214) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(215) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(CLC)
+	RL_entry(216) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(217) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(ADC): #7
+	RL_entry(218) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(219) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 528
+	RL_entry(220) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(221) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): #2
+	RL_entry(222) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(223) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 525
+	RL_entry(224) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(225) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): #3
+	RL_entry(226) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(227) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 529
+	RL_entry(228) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(229) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): #64
+	RL_entry(230) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(231) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 526
+	RL_entry(232) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(233) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 530
+	RL_entry(234) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(235) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): player_1_x
+	RL_entry(236) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(237) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(CLC)
+	RL_entry(238) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(239) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(ADC): #8
+	RL_entry(240) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(241) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 527
+	RL_entry(242) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(243) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): 531
+	RL_entry(244) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(245) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): player_1_y
+	RL_entry(246) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(247) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LSR)
+	RL_entry(248) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(249) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LSR)
+	RL_entry(250) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(251) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LSR)
+	RL_entry(252) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(253) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(TAY)
+	RL_entry(254) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(255) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDX): #0
+	RL_entry(256) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(257) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): player_1_y
+	RL_entry(258) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(259) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(SBC): #7
+	RL_entry(260) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(261) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): clawOffset,X
+	RL_entry(262) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(263) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(SBC): #8
+	RL_entry(264) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(265) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(PHA)
+	RL_entry(266) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(267) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(INX)
+	RL_entry(268) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(269) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): #0
+	RL_entry(270) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(271) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): clawOffset,X
+	RL_entry(272) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(273) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(INX)
+	RL_entry(274) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(275) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): clawOffset,X
+	RL_entry(276) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(277) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(INX)
+	RL_entry(278) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(279) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): player_1_x
+	RL_entry(280) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(281) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): clawOffset,X
+	RL_entry(282) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(283) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(INX)
+	RL_entry(284) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(285) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(PLA)
+	RL_entry(286) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(287) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(DEY)
+	RL_entry(288) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(289) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BNE): #:-
+	RL_entry(290) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(291) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(JMP): WAIT_FOR_V_BLANK
+	RL_entry(292) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(293) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(PHA)
+	RL_entry(294) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(295) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): #1
+	RL_entry(296) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(297) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): JOY1
+	RL_entry(298) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(299) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): #0
+	RL_entry(300) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(301) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): JOY1
+	RL_entry(302) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(303) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): #0
+	RL_entry(304) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(305) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): controller_1_input
+	RL_entry(306) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(307) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDX): #0
+	RL_entry(308) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(309) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(ASL): controller_1_input
+	RL_entry(310) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 'GET_CONTROLLER_BIT_INPUT', 
+	RL_exit(311) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): JOY1
+	RL_entry(312) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(313) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(AND): #1
+	RL_entry(314) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(315) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(ORA): controller_1_input
+	RL_entry(316) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(317) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): controller_1_input
+	RL_entry(318) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(319) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(INX)
+	RL_entry(320) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(321) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(CPX): #8
+	RL_entry(322) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(323) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BNE): GET_CONTROLLER_BIT_INPUT
+	RL_entry(324) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(325) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(PLA)
+	RL_entry(326) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(327) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(RTS)
+	RL_entry(328) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_BIT_INPUT', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(329) = {}
+Instruction(LDA): claw_movement_flags
+	RL_entry(330) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(331) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(AND): #64
+	RL_entry(332) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(333) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BNE): MOVE_CRANE_HEAD_DOWN_PHASE_2
+	RL_entry(334) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(335) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): claw_movement_flags
+	RL_entry(336) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(337) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(AND): #32
+	RL_entry(338) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(339) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BNE): MOVE_CRANE_HEAD_DOWN_PHASE_3
+	RL_entry(340) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(341) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): player_1_y
+	RL_entry(342) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(343) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(CMP): #223
+	RL_entry(344) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(345) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BEQ): #:+
+	RL_entry(346) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(347) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(INC): player_1_y
+	RL_entry(348) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(349) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(RTS)
+	RL_entry(350) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(351) = {}
+Instruction(LDA): #64
+	RL_entry(352) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(353) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): claw_movement_flags
+	RL_entry(354) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(355) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): #0
+	RL_entry(356) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(357) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): claw_waiting_timer
+	RL_entry(358) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(359) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(INC): claw_waiting_timer
+	RL_entry(360) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(361) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): claw_waiting_timer
+	RL_entry(362) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(363) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(CMP): #127
+	RL_entry(364) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(365) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BEQ): #:+
+	RL_entry(366) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(367) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(RTS)
+	RL_entry(368) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(369) = {}
+Instruction(LDA): #32
+	RL_entry(370) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(371) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): claw_movement_flags
+	RL_entry(372) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(373) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(LDA): player_1_y
+	RL_entry(374) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(375) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'MOVE_CRANE_HEAD_DOWN_PHASE_3', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(CMP): #16
+	RL_entry(376) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'MOVE_CRANE_HEAD_DOWN_PHASE_3', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(377) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'MOVE_CRANE_HEAD_DOWN_PHASE_3', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(BEQ): #:+
+	RL_entry(378) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'MOVE_CRANE_HEAD_DOWN_PHASE_3', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(379) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'MOVE_CRANE_HEAD_DOWN_PHASE_3', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(DEC): player_1_y
+	RL_entry(380) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'MOVE_CRANE_HEAD_DOWN_PHASE_3', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(381) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'MOVE_CRANE_HEAD_DOWN_PHASE_3', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(RTS)
+	RL_entry(382) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'MOVE_CRANE_HEAD_DOWN_PHASE_3', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(383) = {}
+Instruction(LDA): #0
+	RL_entry(384) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'MOVE_CRANE_HEAD_DOWN_PHASE_3', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(385) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'MOVE_CRANE_HEAD_DOWN_PHASE_3', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(STA): claw_movement_flags
+	RL_entry(386) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'MOVE_CRANE_HEAD_DOWN_PHASE_3', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(387) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'MOVE_CRANE_HEAD_DOWN_PHASE_3', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+Instruction(RTS)
+	RL_entry(388) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'LOWWER_CRANE', 'MOVE_CRANE_HEAD_DOWN', 'MOVE_CRANE_HEAD_DOWN_PHASE_1', 'MOVE_CRANE_HEAD_DOWN_PHASE_2', 'MOVE_CRANE_HEAD_DOWN_PHASE_3', 'DRAW_CRANE_HEAD', 'DRAW_CRANE_CLAWS', 'DRAW_CRANE_LINKAGE', 
+	RL_exit(389) = 'MOVE_CRANE_HEAD_DOWN_END', 
+Instruction(LDA): #2
+	RL_entry(390) = {}
+	RL_exit(391) = 'V_BLANK', 
+Instruction(STA): OAMDMA
+	RL_entry(392) = 'V_BLANK', 
+	RL_exit(393) = 'V_BLANK', 
+Instruction(NOP)
+	RL_entry(394) = 'V_BLANK', 
+	RL_exit(395) = 'V_BLANK', 
+Instruction(LDA): #0
+	RL_entry(396) = 'V_BLANK', 
+	RL_exit(397) = 'V_BLANK', 
+Instruction(STA): in_main_loop
+	RL_entry(398) = 'V_BLANK', 
+	RL_exit(399) = 'V_BLANK', 
+Instruction(RTI)
+	RL_entry(400) = 'V_BLANK', 
+	RL_exit(401) = {}
+
+
+RTS return to labels:
+RTS instruction at line 164 can return to:
+	'REFRESH_CONTROLLER_INPUT', 
+RTS instruction at line 175 can return to:
+	'MOVE_CRANE_HEAD_DOWN', 
+RTS instruction at line 184 can return to:
+	'MOVE_CRANE_HEAD_DOWN', 
+RTS instruction at line 191 can return to:
+	'MOVE_CRANE_HEAD_DOWN', 
+RTS instruction at line 194 can return to:
+	'MOVE_CRANE_HEAD_DOWN', 
+RTS instruction at line 200 can return to:
+	{}
+
+Done.

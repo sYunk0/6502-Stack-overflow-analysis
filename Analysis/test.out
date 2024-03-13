@@ -1,0 +1,302 @@
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           
+Performing Reaching Labels Analysis
+Printing Results
+
+Reaching Labels:
+Instruction(SEI)
+	RL_entry(0) = {}
+	RL_exit(1) = 'RESET', 
+Instruction(CLD)
+	RL_entry(2) = 'RESET', 
+	RL_exit(3) = 'RESET', 
+Instruction(LDX): #64
+	RL_entry(4) = 'RESET', 
+	RL_exit(5) = 'RESET', 
+Instruction(STX): 16407
+	RL_entry(6) = 'RESET', 
+	RL_exit(7) = 'RESET', 
+Instruction(LDX): #255
+	RL_entry(8) = 'RESET', 
+	RL_exit(9) = 'RESET', 
+Instruction(TXS)
+	RL_entry(10) = 'RESET', 
+	RL_exit(11) = 'RESET', 
+Instruction(INX)
+	RL_entry(12) = 'RESET', 
+	RL_exit(13) = 'RESET', 
+Instruction(STX): PPUCTRL
+	RL_entry(14) = 'RESET', 
+	RL_exit(15) = 'RESET', 
+Instruction(STX): PPUMASK
+	RL_entry(16) = 'RESET', 
+	RL_exit(17) = 'RESET', 
+Instruction(STX): 16400
+	RL_entry(18) = 'RESET', 
+	RL_exit(19) = 'RESET', 
+Instruction(BIT): PPUSTATUS
+	RL_entry(20) = 'RESET', ':', 
+	RL_exit(21) = 'RESET', ':', 
+Instruction(BPL): #:-
+	RL_entry(22) = 'RESET', ':', 
+	RL_exit(23) = 'RESET', ':', 
+Instruction(TXA)
+	RL_entry(24) = 'RESET', ':', 
+	RL_exit(25) = 'RESET', ':', 
+Instruction(STA): 0,X
+	RL_entry(26) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(27) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 256,X
+	RL_entry(28) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(29) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 768,X
+	RL_entry(30) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(31) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 1024,X
+	RL_entry(32) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(33) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 1280,X
+	RL_entry(34) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(35) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 1536,X
+	RL_entry(36) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(37) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 1792,X
+	RL_entry(38) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(39) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDA): #255
+	RL_entry(40) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(41) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): 512,X
+	RL_entry(42) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(43) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDA): #0
+	RL_entry(44) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(45) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(INX)
+	RL_entry(46) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(47) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(BNE): CLEAR_MEM
+	RL_entry(48) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(49) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(BIT): PPUSTATUS
+	RL_entry(50) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(51) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(BPL): #:-
+	RL_entry(52) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(53) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDA): #2
+	RL_entry(54) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(55) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): OAMDMA
+	RL_entry(56) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(57) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(NOP)
+	RL_entry(58) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(59) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDA): #63
+	RL_entry(60) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(61) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): PPUADDR
+	RL_entry(62) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(63) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDA): #0
+	RL_entry(64) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(65) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(STA): PPUADDR
+	RL_entry(66) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(67) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDX): #0
+	RL_entry(68) = 'RESET', ':', 'CLEAR_MEM', 
+	RL_exit(69) = 'RESET', ':', 'CLEAR_MEM', 
+Instruction(LDA): PaletteData,X
+	RL_entry(70) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+	RL_exit(71) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+Instruction(STA): PPUDATA
+	RL_entry(72) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+	RL_exit(73) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+Instruction(INX)
+	RL_entry(74) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+	RL_exit(75) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+Instruction(CPX): #32
+	RL_entry(76) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+	RL_exit(77) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+Instruction(BNE): LoadPaletes
+	RL_entry(78) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+	RL_exit(79) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+Instruction(LDX): #0
+	RL_entry(80) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+	RL_exit(81) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 
+Instruction(LDA): SpriteData_Mario,X
+	RL_entry(82) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(83) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(STA): 512,X
+	RL_entry(84) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(85) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(INX)
+	RL_entry(86) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(87) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(CPX): #32
+	RL_entry(88) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(89) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(BNE): LoadSprites
+	RL_entry(90) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(91) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(CLI)
+	RL_entry(92) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(93) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(LDA): #144
+	RL_entry(94) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(95) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(STA): PPUCTRL
+	RL_entry(96) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(97) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(LDA): #30
+	RL_entry(98) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(99) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(STA): PPUMASK
+	RL_entry(100) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+	RL_exit(101) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 
+Instruction(LDA): in_main_loop
+	RL_entry(102) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(103) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(CMP): #0
+	RL_entry(104) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(105) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(BNE): WAIT_FOR_V_BLANK
+	RL_entry(106) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(107) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(LDA): #1
+	RL_entry(108) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(109) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(ORA): in_main_loop
+	RL_entry(110) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(111) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(STA): in_main_loop
+	RL_entry(112) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(113) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(JSR): REFRESH_CONTROLLER_INPUT
+	RL_entry(114) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(115) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(LDA): controller_1_input
+	RL_entry(116) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(117) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(AND): #4
+	RL_entry(118) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(119) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(BNE): SPRITE_DOWN
+	RL_entry(120) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(121) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(JMP): WAIT_FOR_V_BLANK
+	RL_entry(122) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(123) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(LDX): #0
+	RL_entry(124) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(125) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(INC): 512,X
+	RL_entry(126) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(127) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(INX)
+	RL_entry(128) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(129) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(INX)
+	RL_entry(130) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(131) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(INX)
+	RL_entry(132) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(133) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(INX)
+	RL_entry(134) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(135) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(CPX): #32
+	RL_entry(136) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(137) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(BNE): #:-
+	RL_entry(138) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(139) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(INC): in_main_loop
+	RL_entry(140) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(141) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(JMP): WAIT_FOR_V_BLANK
+	RL_entry(142) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(143) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+Instruction(PHA)
+	RL_entry(144) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'SPRITE_DOWN', 
+	RL_exit(145) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(LDA): #1
+	RL_entry(146) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(147) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(STA): JOY1
+	RL_entry(148) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(149) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(LDA): #0
+	RL_entry(150) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(151) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(STA): JOY1
+	RL_entry(152) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(153) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(LDA): #0
+	RL_entry(154) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(155) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(STA): controller_1_input
+	RL_entry(156) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(157) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(LDX): #0
+	RL_entry(158) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(159) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(ASL): controller_1_input
+	RL_entry(160) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'SPRITE_DOWN', 'GET_CONTROLLER_INPUT', 
+	RL_exit(161) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(LDA): JOY1
+	RL_entry(162) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(163) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(AND): #1
+	RL_entry(164) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(165) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(ORA): controller_1_input
+	RL_entry(166) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(167) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(STA): controller_1_input
+	RL_entry(168) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(169) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(INX)
+	RL_entry(170) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(171) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(CPX): #8
+	RL_entry(172) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(173) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(BNE): GET_CONTROLLER_INPUT
+	RL_entry(174) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(175) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(PLA)
+	RL_entry(176) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(177) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+Instruction(RTS)
+	RL_entry(178) = 'RESET', ':', 'CLEAR_MEM', 'LoadPaletes', 'LoadSprites', 'WAIT_FOR_V_BLANK', 'MAIN_GAME_LOOP', 'REFRESH_CONTROLLER_INPUT', 'GET_CONTROLLER_INPUT', 'SPRITE_DOWN', 
+	RL_exit(179) = {}
+Instruction(LDA): #2
+	RL_entry(180) = {}
+	RL_exit(181) = 'V_BLANK', 
+Instruction(STA): OAMDMA
+	RL_entry(182) = 'V_BLANK', 
+	RL_exit(183) = 'V_BLANK', 
+Instruction(NOP)
+	RL_entry(184) = 'V_BLANK', 
+	RL_exit(185) = 'V_BLANK', 
+Instruction(LDA): #0
+	RL_entry(186) = 'V_BLANK', 
+	RL_exit(187) = 'V_BLANK', 
+Instruction(STA): in_main_loop
+	RL_entry(188) = 'V_BLANK', 
+	RL_exit(189) = 'V_BLANK', 
+Instruction(RTI)
+	RL_entry(190) = 'V_BLANK', 
+	RL_exit(191) = {}
+
+
+RTS return to labels:
+RTS instruction at line 89 can return to:
+	'REFRESH_CONTROLLER_INPUT', 
+RTS instruction at line 95 can return to:
+	{}
+
+Done.
