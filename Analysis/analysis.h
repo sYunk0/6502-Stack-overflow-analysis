@@ -6,6 +6,9 @@
 
 #define DEBUG_FREE 0
 #define DEBUG_FLOWS 0
+#define DEBUG_PSEUDOFLOW 0
+#define DEBUG_ANALYSIS 0
+#define DEBUG_REMOVE_EMPTY_LABELS 0
 
 /*
 create a lookup for all variables and labels
@@ -135,7 +138,7 @@ void freeLableChain(LabelChain* lbs)
     while(current != NULL)
     {
         current = current->next;
-        freeLabel(lbs->lb);
+        //freeLabel(lbs->lb);
         free(lbs);
         lbs = current;
     }
@@ -165,20 +168,35 @@ int labelChainLength(LabelChain* lbs)
     return counter;
 }
 
-void copyLableChain(LabelChain* source,LabelChain** dest)
+void copyLableChain(LabelChain* source,LabelChain** programPoints,int pointToChange)
 {
+    if(DEBUG_ANALYSIS)printf("\t\t\t\tCopying LabelChain to %d\n",pointToChange);
     if(source != NULL)
     {
-        *dest = newLabelChain(source->lb);
+        //if(programPoints[pointToChange] != NULL) printf("\nBAD\n");
+        freeLableChain(programPoints[pointToChange]);
+        programPoints[pointToChange] = newLabelChain(source->lb);
+        if(DEBUG_ANALYSIS)
+        {
+            printf("\t\t\t\t\tCopy");
+            printLable(source->lb);
+        }
         source = source->next;
-        LabelChain* temp = *dest;
+        
+        LabelChain* temp = programPoints[pointToChange];
         while(source!=NULL)
         {
             temp->next = newLabelChain(source->lb);
+            if(DEBUG_ANALYSIS)
+            {
+                printf("\t\t\t\t\tCopy");
+                printLable(source->lb);
+            }
             temp = temp->next;
             source = source->next;
         }
     }
+    else if(DEBUG_ANALYSIS)printf("\t\t\t\t\tSouce is NULL\n");
 }
 
 char inLableChain(LabelChain* lbs, char name[MAX_NAME_STRING_SIZE])
@@ -196,7 +214,7 @@ char inLableChain(LabelChain* lbs, char name[MAX_NAME_STRING_SIZE])
 
 char cmpLabels(Label* lb1, Label* lb2)
 {
-    if(lb1->num == lb2->num)//compare the numbers
+    if((lb1->num != -1) && (lb1->num == lb2->num))//compare the numbers
     {   
         return 1;
     }
@@ -226,27 +244,41 @@ char inLableChain_cmp(LabelChain* lbs, Label* lb)
 /*
 Union the elements of source to the linked list pointed to by dest
 */
-char unionLableChain(LabelChain* source,LabelChain** dest)
+char unionLableChain(LabelChain* source,LabelChain** programPoints,int pointToChange)
 {
+    if(DEBUG_ANALYSIS)printf("\t\t\tUnionLabel Chains\n");
     if(source == NULL)
     {
+        if(DEBUG_ANALYSIS)printf("\t\t\t\tNothing to union\n");
         //nothing to union
         return 0;
     }
-    LabelChain* end = (*dest);
-    if(end = NULL)
+    LabelChain* end = programPoints[pointToChange];
+    if(end == NULL)
     {
-        copyLableChain(source,dest);
+        if(DEBUG_ANALYSIS)printf("\t\t\t\tDest = NULL\n");
+        copyLableChain(source,programPoints,pointToChange);
         return 1;
     }
     else
     {
+        if(DEBUG_ANALYSIS)printf("\t\t\t\tCopying over nonexistant labels.\n");
+        while(end->next != NULL)
+        {
+            end = end->next;
+        }
         char change = 0;
         //LabelChain* temp;
         while(source != NULL)
         {
-            if(inLableChain_cmp(*dest,source->lb) == 0)//if not in dest
+            if(inLableChain_cmp(programPoints[pointToChange],source->lb) == 0)//if not in dest
             {
+                if(DEBUG_ANALYSIS)
+                {
+                    printf("\t\t\t\t\tcopy ");
+                    printLable(source->lb);
+                }
+
                 //add to dest;
                 end->next = newLabelChain(source->lb);
                 end = end->next;
@@ -261,28 +293,32 @@ char unionLableChain(LabelChain* source,LabelChain** dest)
 
 int getLabelIndex(LabeledStatement **stmts, int size, char name[MAX_NAME_STRING_SIZE], int currentIndex)
 {
-    if(strcmp(name,":-"))//Find the first empty label above
+    if(strcmp(name,":-")==0)//Find the first empty label above
     {
+        if(DEBUG_PSEUDOFLOW)printf("\t\t\tFinding index of :- above %d\n",currentIndex);
         for (int i = currentIndex; i >= 0; i--)
         {
             for (int j = 0; j < stmts[i]->nLabels; j++)
             {
                 if(strcmp(stmts[i]->lbs[j]->name,":") == 0)
                 {
+                    if(DEBUG_PSEUDOFLOW)printf("\t\t\t\tFound at %d\n",i);
                     return i;
                 }
             }
         } 
         return -1;
     }
-    else if(strcmp(name,":+"))//Find the first empty label above
+    else if(strcmp(name,":+")==0)//Find the first empty label above
     {
-       for (int i = currentIndex; i < size; i++)
+        if(DEBUG_PSEUDOFLOW)printf("\t\t\tFinding index of :+ below %d\n",currentIndex);
+        for (int i = currentIndex; i < size; i++)
         {
             for (int j = 0; j < stmts[i]->nLabels; j++)
             {
                 if(strcmp(stmts[i]->lbs[j]->name,":") == 0)
                 {
+                    if(DEBUG_PSEUDOFLOW)printf("\t\t\t\tFound at %d\n",i);
                     return i;
                 }
             }
@@ -291,17 +327,20 @@ int getLabelIndex(LabeledStatement **stmts, int size, char name[MAX_NAME_STRING_
     }
     else
     {
+        if(DEBUG_PSEUDOFLOW)printf("\t\t\tFinding index of '%s'\n",name);
         for (int i = 0; i < size; i++)
         {
             for (int j = 0; j < stmts[i]->nLabels; j++)
             {
                 if(strcmp(stmts[i]->lbs[j]->name,name) == 0)
                 {
+                    if(DEBUG_PSEUDOFLOW)printf("\t\t\t\tFound at %d\n",i);
                     return i;
                 }
             }
         } 
     }
+    return -1;
 
 }
 
@@ -321,9 +360,14 @@ Flows* createPseudoFlows(LabeledStatement **stmts, int size)
     flows = newFlow(-1,0);//Starter Flow
     lastFlow = flows;
     int tempLabel;
-
+    if(DEBUG_PSEUDOFLOW)printf("Creating Pseudo flows\n");
     for (int i = 0; i < size; i++)
     {
+        if(DEBUG_PSEUDOFLOW)
+        {
+            printf("\tStatement(%d): ",i);
+            printInstruction(stmts[i]->inst);
+        }
         //if the instruction is not a jump/branch/subroutine function, then it flows to it's index +1
         //if the instruction is a branch it will flow to the instruction with the branch label AND it's index +1
         //if the instruction is a JMP or JSR it will flow to the label.
@@ -333,29 +377,37 @@ Flows* createPseudoFlows(LabeledStatement **stmts, int size)
         switch (stmts[i]->inst->type)
         {
         case 4: //subroutine
+            if(DEBUG_PSEUDOFLOW)printf("\t\tIs subroutine\n");
             //find the label to jump to
             tempLabel = getLabelIndex(stmts,size,stmts[i]->inst->address,i);
-            lastFlow->next = newFlow(i,tempLabel);
+            lastFlow->next = newFlow(i,tempLabel);//go to the label
+            lastFlow = lastFlow->next;
+            lastFlow->next = newFlow(i,i+1); // then go to the next statement
             lastFlow = lastFlow->next;
             break;
         case 5: // Return subroutine
+            if(DEBUG_PSEUDOFLOW)printf("\t\tIs RTS\n");
             lastFlow->next = newFlow(i,-1);
             lastFlow = lastFlow->next;
             break; 
         case 6://jump
             //find the label to jump to
+            if(DEBUG_PSEUDOFLOW)printf("\t\tIs jump\n");
             tempLabel = getLabelIndex(stmts,size,stmts[i]->inst->address,i);
             lastFlow->next = newFlow(i,tempLabel);
             lastFlow = lastFlow->next;
             break;
         case 7: // branch
+            if(DEBUG_PSEUDOFLOW)printf("\t\tIs branch\n");
             //find the label to jump to
             tempLabel = getLabelIndex(stmts,size,stmts[i]->inst->address,i);
             lastFlow->next = newFlow(i,tempLabel);
-            lastFlow->next->next = newFlow(i,i+1);
-            lastFlow = lastFlow->next->next;
+            lastFlow = lastFlow->next;
+            lastFlow->next = newFlow(i,i+1);
+            lastFlow = lastFlow->next;
             break;
         default: // normal flow
+            if(DEBUG_PSEUDOFLOW)printf("is normalFlow\n");
             lastFlow->next = newFlow(i,i+1);
             lastFlow = lastFlow->next;
             break;
@@ -364,6 +416,16 @@ Flows* createPseudoFlows(LabeledStatement **stmts, int size)
     }
 
     return flows;
+}
+
+void printFlows(Flows* flows)
+{
+    while(flows!= NULL)
+    {
+        printf("\t(%d,%d)\n",flows->from,flows->to);
+        flows = flows->next;
+    }
+    printf("\n");
 }
 
 LabeledStatement ** buildProgramBlocks(ProgramTree *prgm, int* size_ptr)
@@ -475,36 +537,62 @@ void freeLabeledStatements(LabeledStatement **stmts, int size)
     free(stmts);
 }
 
+void printLabelChain(LabelChain *lbs)
+{
+    while(lbs!=NULL)
+    {
+        // if(strlen(lbs->lb->name) == 0)
+        // {
+        //     printf("'%d', ",lbs->lb->num);
+        // }
+        // else
+        if(strlen(lbs->lb->name) > 0)
+        {
+            printf("'%s', ",lbs->lb->name);
+        }
+        lbs = lbs->next;
+    }
+    printf("\n");
+}
+
 /*
 Perform a reaching labels equation for the entry to a program point
 */
 char RL_entry(int point, LabeledStatement** stmts, LabelChain **programPoints, Flows* flows)
 {
+    if(DEBUG_ANALYSIS)printf("\tRL_entry: ");
     int statementNumber = point/2;
+    if(DEBUG_ANALYSIS)printInstruction(stmts[statementNumber]->inst);
     if(point == 0)
     {
+        if(DEBUG_ANALYSIS)printf("\t\tEmptySet\n");
         //empty set
         if(programPoints[0] != NULL)
         {
+            if(DEBUG_ANALYSIS)printf("\t\t\tChange\n");
             freeLableChain(programPoints[0]);
             return 1;
         }
         else
         {
+            if(DEBUG_ANALYSIS)printf("\t\t\tNo Change\n");
             return 0;
         }
     }
     else if(point%2 == 0)//is even = entry points
     {
         //Union all flows into this point
+        if(DEBUG_ANALYSIS)printf("\t\tUnion Flows\n");
         Flows* temp = flows;
         char change = 0;
         while(temp!= NULL)
         {
             if(temp->to == statementNumber && temp->from != -1)
             {
-                change += unionLableChain(programPoints[2*(temp->from)+1],&programPoints[point]);
+                if(DEBUG_ANALYSIS)printf("\t\t\tLooking at flow (%d,%d)\n",temp->from,temp->to);
+                change += unionLableChain(programPoints[2*(temp->from)+1],programPoints,point);
             }
+            temp = temp->next;
         }
         return change >= 1;
     }
@@ -518,28 +606,39 @@ RL_i = (RL_{i-1} - kill_RL(stmt)) \cup gen_RL(stmt);
 */
 char RL_exit(int point, LabeledStatement** stmts, LabelChain **programPoints, Flows* flows)
 {
+    if(DEBUG_ANALYSIS)printf("\tRL_exit: ");
     int statementNumber = point/2;
+    if(DEBUG_ANALYSIS)printInstruction(stmts[statementNumber]->inst);
     char change = 0;
+    char isRTS = 0;
     if(point%2 == 1)//is odd = exit points
     {
         //Take the programPoint -1 and kill if a RTS or
-        if(stmts[statementNumber]->inst->format == 5)
+        if(stmts[statementNumber]->inst->type == 5)
         {
+            if(DEBUG_ANALYSIS)printf("\t\t\tRTS = KILL\n");
             //dont copy the data over
+            freeLableChain(programPoints[point]);
             programPoints[point] = NULL;
+            isRTS = 1;
         }
         else
         {
+            if(DEBUG_ANALYSIS)printf("\t\t\tUnion over previousData\n");
             //copy the data over
-            change = unionLableChain(programPoints[point-1],&programPoints[point]);
+            change = unionLableChain(programPoints[point-1],programPoints,point);
         }
 
-        //union with the generted lables
+        //union with the generated lables
         if(programPoints[point] == NULL)
         {
+            if(DEBUG_ANALYSIS)printf("\t\tUnion genRL from NULL\n");
             programPoints[point] = newLabelChain(stmts[statementNumber]->lbs[0]);
             LabelChain* end = programPoints[point];
-            change = 1;
+            if(isRTS == 0)
+            {
+                change = 1;
+            }
             for(int i = 1; i < stmts[statementNumber]->nLabels; i++)
             {
                 end->next = newLabelChain(stmts[statementNumber]->lbs[i]);
@@ -548,11 +647,22 @@ char RL_exit(int point, LabeledStatement** stmts, LabelChain **programPoints, Fl
         }
         else
         {
+            if(DEBUG_ANALYSIS)printf("\t\tUnion genRL\n");
             LabelChain* end = programPoints[point];
+            while(end->next != NULL)
+            {
+                end = end->next;
+            }
             for(int i = 0; i < stmts[statementNumber]->nLabels; i++)
             {
                 if(inLableChain_cmp(programPoints[point],stmts[statementNumber]->lbs[i]) == 0)
                 {
+                    
+                    if(DEBUG_ANALYSIS)
+                    {
+                        printf("\t\t\tgenRL=");
+                        printLable(stmts[statementNumber]->lbs[i]);
+                    }
                     change = 1;
                     end->next = newLabelChain(stmts[statementNumber]->lbs[i]);
                     end = end->next;
@@ -565,37 +675,101 @@ char RL_exit(int point, LabeledStatement** stmts, LabelChain **programPoints, Fl
     return 0;
 }
 
+/*
+Remove all empty labels from out programPoints array
 
+*/
+void removeIndexLabels(LabelChain **programPoints, int size)
+{
+    if(DEBUG_REMOVE_EMPTY_LABELS)printf("\tRemoving empty labels\n");
+    LabelChain* root,*temp;
+    for (int i = 0; i < size; i++)
+    {
+        if(DEBUG_REMOVE_EMPTY_LABELS)printf("\t\tIndex %d\n",i);
+        root = programPoints[i];
+
+        //remove all empty labels from the root
+        while(root != NULL && root->lb->num >= 0)
+        {
+            if(DEBUG_REMOVE_EMPTY_LABELS)printf("\t\t\tRoot = empty\n");
+            //remove temp
+            temp = root;
+            root = root->next;
+            //free(temp);
+        }
+        if(DEBUG_REMOVE_EMPTY_LABELS)printf("\t\tRoot cleaned\n");
+        if(root == NULL)
+        {
+            if(DEBUG_REMOVE_EMPTY_LABELS)printf("\t\t\tRoot NULL\n");
+            //No non-empty labels in points
+            programPoints[i] = NULL;
+        }
+        else
+        {
+            if(DEBUG_REMOVE_EMPTY_LABELS)printf("\t\tCleaning rest of list\n");
+            programPoints[i] = root;
+            root = root->next;
+            while(root!=NULL)
+            {
+                if(root->lb->name>=0)
+                {
+                    if(DEBUG_REMOVE_EMPTY_LABELS)printf("\t\t\tfound empty\n");
+                    //remove temp
+                    temp = root;
+                    root = root->next;
+                    //free(temp);
+                }
+                else
+                {
+                    if(DEBUG_REMOVE_EMPTY_LABELS)printf("\t\t\tNext\n");
+                    root = root->next;
+                }
+            }
+        }
+    }
+}
 /*
 For each program point, what are all possible labels that can lead to that point?
 
 This is a forward may analysis.
 */
-void ReachingLabelsAnalysis(LabeledStatement **stmts, int size)
+LabelChain** ReachingLabelsAnalysis(LabeledStatement **stmts, int size)
 {
     //For each program point, what are all possible labels that can lead to that point?
     Flows* flows = createPseudoFlows(stmts, size);
-
+    
+    if(DEBUG_ANALYSIS)
+    {
+        printf("flows created\n");
+        printFlows(flows);
+    }
+    
+    
     LabelChain **programPoints = (LabelChain**)(malloc(2 * size * sizeof(LabelChain*)));
     for (int i = 0; i < 2*size; i++)
     {
         programPoints[i] = NULL; // initalize to the empty set;
     }
+    if(DEBUG_ANALYSIS)printf("Program points allocated\n");
 
-    char done = 1;
-    char change = 0;
-    while(done == 0)
+    char change = 1;
+    int maxRuns = 10;
+    while(change == 1 && maxRuns > 0)
     {
-        done = 1;
+        maxRuns--;
+        if(DEBUG_ANALYSIS)printf("Loop\n");
+        change = 0;
         //Perform chaotic iterations
         for (int i = 0; i < 2*size; i++)
         {
+            if(DEBUG_ANALYSIS)printf("\tStatement %d\n",i);
             if(i%2 == 0)
             {
                 //even point = entry;
                 if(RL_entry(i,stmts,programPoints,flows))
                 {
-                    done = 0;
+                    if(DEBUG_ANALYSIS)printf("\t\tRL_entry %d has Change\n",i);
+                    change = 1;
                 }
             }
             else
@@ -603,18 +777,54 @@ void ReachingLabelsAnalysis(LabeledStatement **stmts, int size)
                 //even point = entry;
                 if(RL_exit(i,stmts,programPoints,flows))
                 {
-                    done = 0;
+                    if(DEBUG_ANALYSIS)printf("\t\tRL_exit %d has Change\n",i);
+                    change = 1;
                 }
             }
             
         }
+        //change = 0;
     }
+    if(DEBUG_ANALYSIS)printf("Converged at %d\nremoveing empty Labels:\n",maxRuns);
 
-
-
+    //remove instruction Labels from set
+    removeIndexLabels(programPoints,2*size);
+    
+    return programPoints;
 }
 
-
+void printReachingLabelsAnswer(LabeledStatement **stmts, LabelChain **programPoints, int sizeOfStatements)
+{
+    for(int i = 0; i < 2*sizeOfStatements; i++)
+    {
+        if(i%2 == 0)
+        {
+            printInstruction(stmts[i/2]->inst);
+            printf("\tRL_entry(%d) = ",i);
+            if(programPoints[i] == NULL)
+            {
+                printf("{}\n");
+            }
+            else
+            {
+                printLabelChain(programPoints[i]);
+            }
+        }
+        else
+        {
+            
+            printf("\tRL_exit(%d) = ",i);
+            if(programPoints[i] == NULL)
+            {
+                printf("{}\n");
+            }
+            else
+            {
+                printLabelChain(programPoints[i]);
+            }
+        }
+    }
+}
 
 
 

@@ -1496,7 +1496,13 @@ int main(int argc, char** argv)
         int size = 0;
         LabeledStatement **analysis_stmts = buildProgramBlocks(parseTree,&size);
         printf("\n");
-        printLabeledStatements(analysis_stmts,size);
+        //printLabeledStatements(analysis_stmts,size);
+        //printf("\n");
+        printf("Performing Reaching Labels Analysis\n");
+        LabelChain** RL = ReachingLabelsAnalysis(analysis_stmts,size);
+        printf("Printing Results:\n");
+        printReachingLabelsAnswer(analysis_stmts,RL,size);
+
         freeLabeledStatements(analysis_stmts,size);
     }
     printf("\nDone.\n");

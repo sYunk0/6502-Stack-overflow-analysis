@@ -10,9 +10,21 @@
 
 
 typedef struct Instruction
-{
-    /*
+{/*
     #type
+    1 = arithmetic
+    2 = stack push
+    3 = stack pop
+    4 = subroutine
+    5 = return
+    6 = jump
+    7 = branch
+    8 = no logic
+    */
+    char type;
+    
+    /*
+    #format
     0 = address type
     1 = variable address type
     2 = numeric type
@@ -24,18 +36,6 @@ typedef struct Instruction
     8 = abs_y,var
     9 = relative plus
     10 = relative minus
-    */
-    char type;
-    /*
-    #format
-    1 = arithmetic
-    2 = stack push
-    3 = stack pop
-    4 = subroutine
-    5 = return
-    6 = branch
-    7 = jump
-    8 = no logic
     */
     char format;
     char name[4];

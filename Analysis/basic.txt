@@ -19,8 +19,8 @@ variable2: .res 1; This will reserve that many bytes in the zeropage section of 
 ;This is the code section
 ;This segment will have its own offset in the binarys.
 
-LDA #3 ;comment behind an instruction
-STA 3 
+    LDA #3 ;comment behind an instruction
+    STA 3 
 START:  ;comment behind a lable
 ;Only specific commands can be used.
 
