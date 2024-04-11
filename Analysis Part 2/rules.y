@@ -131,14 +131,15 @@ int main(int argc, char** argv)
         printf("\n");
         //printLabeledStatements(analysis_stmts,size);
         //printf("\n");
-        printf("Performing Reaching Labels Analysis\n");
-        LabelChain** RL = ReachingLabelsAnalysis(analysis_stmts,size);
-        printf("Printing Results\n");
-        printf("\nReaching Labels:\n");
-        printReachingLabelsAnswer(analysis_stmts,RL,size);
+        printf("Performing Stack Analysis\n");
+        stackCallAnalysis(analysis_stmts,size);
+        //LabelChain** RL = ReachingLabelsAnalysis(analysis_stmts,size);
+        //printf("Printing Results\n");
+        //printf("\nReaching Labels:\n");
+        //printReachingLabelsAnswer(analysis_stmts,RL,size);
 
-        printf("\n\nRTS return to labels:\n");
-        printSubroutineCallsToReturnTo(analysis_stmts,RL,size);
+        //printf("\n\nRTS return to labels:\n");
+        //printSubroutineCallsToReturnTo(analysis_stmts,RL,size);
 
         freeLabeledStatements(analysis_stmts,size);
     }

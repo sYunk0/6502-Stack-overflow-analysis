@@ -10,6 +10,8 @@
 #define DEBUG_ANALYSIS 0
 #define DEBUG_REMOVE_EMPTY_LABELS 0
 #define DEBUG_RTS_INTERSECTION 0
+#define DEBUG_STACK_ANALYSIS 1
+#define DEBUG_TRUE_FLOWS 1
 
 /*
 create a lookup for all variables and labels
@@ -49,6 +51,7 @@ typedef struct StackCallRatio
 {
     int pushes;
     int pops;
+    int difference;
 }StackCallRatio;
 
 StackCallRatio* newRatio()
@@ -56,6 +59,7 @@ StackCallRatio* newRatio()
     StackCallRatio* temp = (StackCallRatio*)(malloc(1 * sizeof(StackCallRatio)));
     temp->pushes = 0;
     temp->pops = 0;
+    temp->difference = 0;
 
     return temp;
 }
@@ -783,7 +787,7 @@ LabelChain** ReachingLabelsAnalysis(LabeledStatement **stmts, int size)
     if(DEBUG_ANALYSIS)printf("Program points allocated\n");
 
     char change = 1;
-    int maxRuns = 10;
+    int maxRuns = 100;
     while(change == 1 && maxRuns > 0)
     {
         maxRuns--;
@@ -1033,7 +1037,9 @@ void printSubroutineCallsToReturnTo(LabeledStatement **stmts, LabelChain **progr
 
 Flows* getTrueFlows(LabeledStatement **stmts, int size)
 {
+    if(DEBUG_TRUE_FLOWS)printf("Getting true flows.\n");
     LabelChain** reachingLabelsAnswer = ReachingLabelsAnalysis(stmts,size);
+    if(DEBUG_TRUE_FLOWS)printf("Reaching labels aquired.\n");
     LabelChain* subroutines = getSubroutineLabels(stmts,size);
     LabelChain **canReturnTo = (LabelChain **)(malloc(1 * sizeof(LabelChain *)));
     Flows* flows = createPseudoFlows(stmts, size);
@@ -1042,6 +1048,7 @@ Flows* getTrueFlows(LabeledStatement **stmts, int size)
     {
         lastFlow = lastFlow->next;
     }
+    if(DEBUG_TRUE_FLOWS)printf("basic flows generated.\n");
 
     LabelChain* currentRtsLabel = NULL;
     canReturnTo[0] = NULL;
@@ -1050,7 +1057,7 @@ Flows* getTrueFlows(LabeledStatement **stmts, int size)
         if(stmts[i]->inst->type == 5)
         {
             copyLableChain(reachingLabelsAnswer[2*i],canReturnTo,0);//copy over the labels
-            if(DEBUG_RTS_INTERSECTION)printf("\tIntersecting.\n");
+            if(DEBUG_TRUE_FLOWS)printf("\tIntersecting.\n");
             intersectLabelChain(subroutines,canReturnTo,0);
             currentRtsLabel = canReturnTo[0];
             while(currentRtsLabel != NULL)
@@ -1067,11 +1074,76 @@ Flows* getTrueFlows(LabeledStatement **stmts, int size)
                         lastFlow = lastFlow->next;
                     }
                 }
+                currentRtsLabel = currentRtsLabel->next;
 
             }
         }
     }
+    if(DEBUG_TRUE_FLOWS)printf("True Flows created.\n");
     return flows;
+
+}
+
+char SC_entry(int point, LabeledStatement** stmts, StackCallRatio *programPoints, Flows* flows)
+{
+    if(point == 0)
+    {
+        programPoints[point].pops = 0;
+        programPoints[point].pushes = 0; 
+        if(programPoints[point].difference != 0)
+        {
+            return 1;
+        }
+        else
+        {
+            return 0;
+        }
+    }
+    char change = 0;
+    while(flows != NULL)
+    {
+        if(flows->to == point/2)
+        {
+            programPoints[point].pops += programPoints[2*flows->from+1].pops;
+            programPoints[point].pushes += programPoints[2*flows->from+1].pushes;
+            int delta = programPoints[point].pushes - programPoints[point].pops;
+            if(DEBUG_STACK_ANALYSIS)printf("\t\t\tAdding flow %d to %d to ratio (%d, %d) = %d(%d).\n",flows->from, flows->to, programPoints[point].pushes,programPoints[point].pops,programPoints[point].difference,delta);
+            if(delta != programPoints[point].difference)
+            {
+                change = 1;
+                programPoints[point].difference = delta;
+            }
+
+        }
+        flows = flows->next;
+    }
+}
+
+char SC_exit(int point, LabeledStatement** stmts, StackCallRatio *programPoints, Flows* flows)
+{
+    char change = 0;
+    //copy from entry
+    programPoints[point].pushes = programPoints[point-1].pushes;
+    programPoints[point].pops = programPoints[point-1].pops;
+    int delta = programPoints[point].pushes - programPoints[point].pops;
+    if(delta != programPoints[point].difference)
+    {
+        change = 1;
+        programPoints[point].difference = delta;
+    }  
+
+    if(stmts[point/2]->inst->type == 2) // push
+    {
+        programPoints[point].pushes += 1;
+    }
+    else if(stmts[point/2]->inst->type == 3) //pop
+    {
+        programPoints[point].pops += 1;
+    }
+
+    return change;
+                
+
 
 }
 
@@ -1082,6 +1154,77 @@ Uses the program flows to generate the stack call pushes.
 */
 void stackCallAnalysis(LabeledStatement **stmts, int size)
 {
+    //Use reaching labels analysis to get the true flows of the program.
+    Flows* flows = getTrueFlows(stmts,size);
+
+    if(DEBUG_STACK_ANALYSIS)
+    {
+        printf("true flows created\n");
+        printFlows(flows);
+    }
+
+    //Initalize program points to empty ratio. No push calls, no Pop calls
+    StackCallRatio *programPoints = (StackCallRatio*)(malloc(2 * size * sizeof(StackCallRatio)));
+    for (int i = 0; i < size; i++)
+    {
+        programPoints[i].pops = 0;
+        programPoints[i].pushes = 0;
+        programPoints[i].difference = 0;
+
+    }
+    /*
+    Our working space just a colection of numbers.
+    On a push call we increment the push number, same for pop calls.
+
+    Our union opperator is `+`. So we will add all ratios together if we have multiple flows
+    We will not delete or decrement numbers.
+    */
+
+    Flows* currentFlow = NULL;
+    int delta;
+
+    char change = 1;
+    int maxRuns = 5;
+    while(change == 1 && maxRuns > 0)
+    {
+        maxRuns--;
+        change = 0;
+        if(DEBUG_STACK_ANALYSIS) printf("Chaotic Iterations: %d.\n",maxRuns);
+        for (int i = 0; i < 2*size; i++)
+        {
+            if(DEBUG_STACK_ANALYSIS)printf("\tStatement %d\n",i);
+            if(i%2 == 0)
+            {
+                //even point = entry;
+                if(SC_entry(i,stmts,programPoints,flows))
+                {
+                    if(DEBUG_STACK_ANALYSIS)printf("\t\tSC_entry %d has Change\n",i);
+                    change = 1;
+                }
+                
+            }
+            else
+            {
+                //odd point = exit;
+                if(SC_exit(i,stmts,programPoints,flows))
+                {
+                    if(DEBUG_STACK_ANALYSIS)printf("\t\tSC_exit %d has Change\n",i);
+                    change = 1;
+                }
+                
+            }
+            
+        }
+
+    }
+    //Print
+
+    for (int i = 0; i < size; i++)
+    {
+        printf("Instruction '%s' has ratios:\n\tEntry: (%d, %d) = %d\n\tExit: (%d, %d) = %d\n",stmts[i]->inst->name,programPoints[2*i].pushes,programPoints[2*i].pops,programPoints[2*i].difference,programPoints[2*i+1].pushes,programPoints[2*i+1].pops,programPoints[2*i+1].difference);
+    }
+
+
 }
 
 
