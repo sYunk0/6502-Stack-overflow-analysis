@@ -1,0 +1,58 @@
+                                                                                                                                                          
+Label: #0
+	Instruction(LDA): #3 @ line:28
+Label: #1
+	Instruction(STA): 3 @ line:29
+Label: #2
+Label: 'START'
+	Instruction(LDX): #255 @ line:35
+Label: #3
+	Instruction(STX): 12 @ line:36
+Label: #4
+	Instruction(PHA) @ line:37
+Label: #5
+	Instruction(LDA): #constant_value @ line:38
+Label: #6
+	Instruction(PLA) @ line:39
+Label: #7
+	Instruction(JSR): SUBROUTINE_1 @ line:40
+Label: #8
+	Instruction(JMP): START @ line:41
+Label: #9
+Label: 'SUBROUTINE_1'
+	Instruction(LDA): #1 @ line:45
+Label: #10
+	Instruction(PHA) @ line:46
+Label: #11
+	Instruction(SBC): #4 @ line:47
+Label: #12
+	Instruction(BCC): BRANCH_1 @ line:50
+Label: #13
+	Instruction(PLA) @ line:51
+Label: #14
+	Instruction(JSR): LOOP1 @ line:52
+Label: #15
+	Instruction(RTS) @ line:53
+Label: #16
+Label: 'BRANCH_1'
+	Instruction(PLA) @ line:59
+Label: #17
+	Instruction(TAX) @ line:60
+Label: #18
+	Instruction(INX) @ line:61
+Label: #19
+	Instruction(RTS) @ line:62
+Label: #20
+Label: 'LOOP1'
+	Instruction(LDX): #10 @ line:66
+Label: #21
+Label: ':'
+	Instruction(DEX) @ line:68
+Label: #22
+	Instruction(BNE): #:- @ line:69
+Label: #23
+	Instruction(RTS) @ line:70
+
+Performing Stack Analysis
+
+Done.

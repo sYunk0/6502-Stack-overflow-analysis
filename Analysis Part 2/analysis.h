@@ -10,8 +10,9 @@
 #define DEBUG_ANALYSIS 0
 #define DEBUG_REMOVE_EMPTY_LABELS 0
 #define DEBUG_RTS_INTERSECTION 0
-#define DEBUG_STACK_ANALYSIS 1
-#define DEBUG_TRUE_FLOWS 1
+#define DEBUG_STACK_ANALYSIS 0
+#define DEBUG_TRUE_FLOWS 0
+#define DEBUG_COPY_HOLDER 0
 
 /*
 create a lookup for all variables and labels
@@ -35,10 +36,6 @@ typedef struct LabeledStatement
     Instruction* inst;
     int nLabels;
     Label **lbs;
-    int flowsTo_size;
-    int *flowsTo;
-    int flowsFrom_size;
-    int *flowsFrom;
 }LabeledStatement;
 
 typedef struct LabeledStatementChain
@@ -124,10 +121,6 @@ LabeledStatement* newLabledStatement(Instruction* inst, LabelChain *lbs)
         free(lbs);
         lbs = current;
     }
-    temp->flowsTo_size = 0;
-    temp->flowsFrom_size = 0;
-    temp->flowsTo = NULL;
-    temp->flowsFrom = NULL;
     return temp;
 }
 
@@ -553,9 +546,21 @@ LabeledStatement ** buildProgramBlocks(ProgramTree *prgm, int* size_ptr)
         stmts = current;
     }
 
+
+
     //the size of the array is stored in counter;
     // the array is stored in stmts_array;
+    if(counter == 0)
+    {
+        printf("Error, the program is empty.\n");
+        *size_ptr = 0;
+        return NULL;
+
+    }
+
     *size_ptr = counter;
+
+
     return stmts_array;
 }
 
@@ -567,6 +572,7 @@ void printLabeledStatement(LabeledStatement* stmt)
     }
     printf("\t");
     printInstruction(stmt->inst);
+    printf("\n");
 }
 
 void printLabeledStatements(LabeledStatement **stmts, int size)
@@ -1165,86 +1171,6 @@ char SC_exit(int point, LabeledStatement** stmts, StackCallRatio *programPoints,
 
 }
 
-/*
-Main analysis question
-Takes a statement chain and uses reaching labels analysis to find the flows of the program.
-Uses the program flows to generate the stack call pushes.
-*/
-void stackCallAnalysis(LabeledStatement **stmts, int size)
-{
-    //Use reaching labels analysis to get the true flows of the program.
-    Flows* flows = getTrueFlows(stmts,size);
-
-    if(DEBUG_STACK_ANALYSIS)
-    {
-        printf("true flows created\n");
-        printFlows(flows);
-    }
-
-    //Initalize program points to empty ratio. No push calls, no Pop calls
-    StackCallRatio *programPoints = (StackCallRatio*)(malloc(2 * size * sizeof(StackCallRatio)));
-    for (int i = 0; i < size; i++)
-    {
-        programPoints[i].pops = 0;
-        programPoints[i].pushes = 0;
-        programPoints[i].difference = 0;
-
-    }
-    /*
-    Our working space just a colection of numbers.
-    On a push call we increment the push number, same for pop calls.
-
-    Our union opperator is `+`. So we will add all ratios together if we have multiple flows
-    We will not delete or decrement numbers.
-    */
-
-    Flows* currentFlow = NULL;
-    int delta;
-
-    char change = 1;
-    int maxRuns = 5;
-    while(change == 1 && maxRuns > 0)
-    {
-        maxRuns--;
-        change = 0;
-        if(DEBUG_STACK_ANALYSIS) printf("Chaotic Iterations: %d.\n",maxRuns);
-        for (int i = 0; i < 2*size; i++)
-        {
-            if(DEBUG_STACK_ANALYSIS)printf("\tStatement %d\n",i);
-            if(i%2 == 0)
-            {
-                //even point = entry;
-                if(SC_entry(i,stmts,programPoints,flows))
-                {
-                    if(DEBUG_STACK_ANALYSIS)printf("\t\tSC_entry %d has Change\n",i);
-                    change = 1;
-                }
-                
-            }
-            else
-            {
-                //odd point = exit;
-                if(SC_exit(i,stmts,programPoints,flows))
-                {
-                    if(DEBUG_STACK_ANALYSIS)printf("\t\tSC_exit %d has Change\n",i);
-                    change = 1;
-                }
-                
-            }
-            
-        }
-
-    }
-    //Print
-
-    for (int i = 0; i < size; i++)
-    {
-        printf("Instruction '%s' has ratios:\n\tEntry: (%d, %d) = %d\n\tExit: (%d, %d) = %d\n",stmts[i]->inst->name,programPoints[2*i].pushes,programPoints[2*i].pops,programPoints[2*i].difference,programPoints[2*i+1].pushes,programPoints[2*i+1].pops,programPoints[2*i+1].difference);
-    }
-
-
-}
-
 void freeStackCallHolder(StackCallHolder* source)
 {
     //free the chain without freeing the asscsiated instructions.
@@ -1266,28 +1192,91 @@ void freeStackCallHolder(StackCallHolder* source)
 
 StackCallHolder* copyStackCallHolder(StackCallHolder* source)
 {
-    StackCallHolder *temp = newHolder(NULL,-1,0,NULL);
-    if(source->inst == NULL)
+    if(DEBUG_COPY_HOLDER)printf("Copying stack call holder.\n");
+    if(source == NULL)
     {
-        return temp;
+        if(DEBUG_COPY_HOLDER)printf("Source is NULL.\n");
+        return NULL;
+    }
+    if(source->inst == NULL && source->next == NULL)
+    {
+        if(DEBUG_COPY_HOLDER)printf("Source is empty and has no next.\n");
+        return NULL;
     }
     else
     {
+        if(source->inst == NULL)
+        {
+            if(DEBUG_COPY_HOLDER)printf("Source is empty.\n");
+            source = source->next;
+        }
+        if(DEBUG_COPY_HOLDER)printf("Copying first node.\n");
+        StackCallHolder *temp = newHolder(NULL,-1,0,NULL);
         temp->inst= source->inst;
         temp->id = source->id;
         temp->isLooped = source->isLooped;
-        temp->next = source->next;
-        StackCallHolder *end = temp->next;
+        temp->next = NULL;
+        StackCallHolder *end = temp;
         source = source->next;
         while(source != NULL)
         {
+            if(DEBUG_COPY_HOLDER)
+            {
+                printf("\tNext Node.");
+                //printStackCallHolderChain(temp);
+                printf("\n");
+            }
             end->next = newHolder(source->inst,source->id,source->isLooped,NULL);
             end = end->next;
             source = source->next;
         }
+        if(DEBUG_COPY_HOLDER)printf("Copy Complete.\n");
         return temp;
     }
 }
+
+char compareStackCallHolder(StackCallHolder *p1, StackCallHolder *p2)
+{  
+    
+    if(DEBUG_STACK_ANALYSIS)printf("Comparing holders: p1:%x,p2:%x.\n",p1,p2); 
+    if(p1 == NULL && p2 == NULL)
+    {
+
+        if(DEBUG_STACK_ANALYSIS)printf("Comparing NULLs.\n"); 
+        return 1;
+    }
+    else if(p1 == NULL || p2 == NULL)
+    {
+        if(DEBUG_STACK_ANALYSIS)printf("One holder is NULL.\n"); 
+        return 0;
+    }
+    else if(p1->inst != NULL && p2->inst != NULL)
+    {
+        if(DEBUG_STACK_ANALYSIS)printf("Neither holder is empty.\n"); 
+        //char id = (p1->id == p2->id);
+        //char type = (p1->inst->type == p2->inst->type);
+        //char format = (p1->inst->format == p2->inst->format);
+        //char XY = (p1->inst->X_or_Y == p2->inst->X_or_Y);
+        //char value = (p1->inst->value == p2->inst->value);
+        if((p1->id == p2->id) 
+        && (p1->inst->type == p2->inst->type)
+        && (p1->inst->format == p2->inst->format)
+        && (p1->inst->X_or_Y == p2->inst->X_or_Y)
+        && (p1->inst->value == p2->inst->value))
+        {
+            if(DEBUG_STACK_ANALYSIS)printf("tags match.\n"); 
+            if(strcmp(p1->inst->name,p2->inst->name) == 0)
+            {
+                if(DEBUG_STACK_ANALYSIS)printf("Name match.\n"); 
+                return 1;
+            }
+        }
+    }
+    if(DEBUG_STACK_ANALYSIS)printf("No match.\n"); 
+    return 0;
+    
+}
+
 
 /*
 Intersect the two stack call holder chains so that dest contains only elements that exist in source
@@ -1300,13 +1289,16 @@ char intersectStackCallHolder(StackCallHolder *source, StackCallHolder **dest)
     //make basic checks on source and dest
     if(source == NULL)
     {
+        if(DEBUG_STACK_ANALYSIS)printf("\t\t\t\t\tempty source.\n");
         if(*dest == NULL)
         {
+            if(DEBUG_STACK_ANALYSIS)printf("\t\t\t\t\tEmpty dest.\n");
             //Source and dest are both empty
             return 0;
         }
         else
         {
+            if(DEBUG_STACK_ANALYSIS)printf("\t\t\t\t\tnon-empty dest.\n");
             //dest must become empty.
             freeStackCallHolder(*dest);
             *dest = NULL;
@@ -1315,12 +1307,80 @@ char intersectStackCallHolder(StackCallHolder *source, StackCallHolder **dest)
     }
     else if(*dest == NULL)
     {
+        if(DEBUG_STACK_ANALYSIS)printf("\t\t\t\t\tempty dest.\n");
+        //dest is empty thus intersection is empty.
         return 0;
     }
     else
     {
+        if(DEBUG_STACK_ANALYSIS)printf("\t\t\t\t\treal intersection.\n");
+        char hasChange = 0;
         //dest and source are not empty
+        StackCallHolder *currentNode,*sourceRoot;
+        currentNode = *dest;
+        char foundMatch;
+        //Loop over dest for each item in source.
+        while(currentNode->next != NULL)
+        {
+        
+            source = sourceRoot;
+            
+
+            //if for all nodes in source there is no match to temp, then remove that node from temp.
+            foundMatch = 0;
+            if(DEBUG_STACK_ANALYSIS)printf("\t\t\t\t\tChecking node.\n");
+            while(source != NULL && foundMatch == 0)
+            {
+                if(compareStackCallHolder(source,currentNode))
+                {
+                    foundMatch = 1;
+                }
+                else
+                {
+                    source = source->next;
+                }
+            }
+            if(foundMatch == 0)
+            {
+                if(DEBUG_STACK_ANALYSIS)printf("\t\t\t\t\t\tNo match found, removing node.\n");
+                //if no match is found then remove the at currentNode->next.
+                StackCallHolder* temp = currentNode->next->next;//this may be null
+                free(currentNode->next);
+                currentNode->next = temp;
+                hasChange = 1;
+            }
+            currentNode = currentNode->next;
+        }
+        return hasChange;
     }
+}
+
+char compareStackCallHolderSet(StackCallHolder *l1, StackCallHolder *l2)
+{
+    StackCallHolder *currentNode = l1;
+    char foundMatch;
+    while(l2!=NULL)
+    {   
+        currentNode = l1;
+        foundMatch = 0;
+        while(currentNode != NULL && foundMatch == 0)
+        {
+            if(compareStackCallHolder(l2,currentNode))
+            {
+                foundMatch = 1;
+            }
+            else
+            {
+                currentNode = currentNode->next;
+            }
+        }
+        if(foundMatch == 0)
+        {
+            return 0;
+        }
+        l2=l2->next;
+    }
+    return 1;
 }
 
 char pushCallMust_entry(int point, LabeledStatement** stmts, StackCallHolder *programPoints, Flows* flows)
@@ -1335,17 +1395,21 @@ char pushCallMust_entry(int point, LabeledStatement** stmts, StackCallHolder *pr
     }
     else if(point %2 == 0)//is even
     {
+        if(DEBUG_STACK_ANALYSIS)printf("\t\tpushCall_Entry.\n");
         StackCallHolder *possibleIncoming = NULL;
         char hasData = 0;
+        char hasChange = 0;
         //intersect all incoming flows
         while(flows != NULL)
         {
             if(flows->to == point/2)
             {
+                if(DEBUG_STACK_ANALYSIS)printf("\t\t\tChecking Flow (%d,%d).\n",flows->from,flows->to);
                 if(hasData == 0)
                 {
+                    if(DEBUG_STACK_ANALYSIS)printf("\t\t\t\tNew root.\n");
                     //make this our new posible incoming flow
-                    possibleIncoming = copyStackCallHolder(programPoints + 2*(flows->from)+1);
+                    possibleIncoming = copyStackCallHolder(programPoints[2*(flows->from)+1].next);
                     hasData = 1;
                 }
                 else
@@ -1353,14 +1417,197 @@ char pushCallMust_entry(int point, LabeledStatement** stmts, StackCallHolder *pr
                     //intersect possible incoming with the current point
                     if(possibleIncoming != NULL)//not empty intersection.
                     {
+                        if(DEBUG_STACK_ANALYSIS)printf("\t\t\t\tNon Empty Intersection.\n");
                         //intersect possible incoming with the current program points
+                        intersectStackCallHolder(programPoints[2*(flows->from)+1].next, &possibleIncoming);
                     }
+                    else if(DEBUG_STACK_ANALYSIS)printf("\t\t\t\tempty intersection.\n");
                 }
 
             }
             flows = flows->next;
         }
+        if(DEBUG_STACK_ANALYSIS)printf("\t\t\t\tChecking for change.\n");
+        //compare the current program point to possibleIncoming;
+        if(possibleIncoming == NULL && programPoints[point].next==NULL)
+        {
+            //no change if both empty
+            return 0;
+        }
+        else if(possibleIncoming == NULL)
+        {
+            //Intersection is null but current is not.
+            freeStackCallHolder(programPoints[point].next);
+            programPoints[point].next = NULL;
+            return 1;
+        }
+        else if(programPoints[point].next==NULL)
+        {
+            //program points was null but now has data.
+            programPoints[point].next = possibleIncoming;
+            return 1;
+        }
+        else
+        {
+            //check all nodes;
+            if(compareStackCallHolderSet(programPoints[point].next,possibleIncoming))
+            {
+                //nodes match do nothing.
+                return 0;
+            }
+            else
+            {
+                //difference exists
+                freeStackCallHolder(programPoints[point].next);
+                programPoints[point].next = possibleIncoming;
+                return 1;
+            }
+        }
     }
+
+    return 0;
+}
+
+char pushCallMust_exit(int point, LabeledStatement** stmts, StackCallHolder *programPoints, Flows* flows,char type)
+{
+    if(point%2 == 1)//is odd = exit
+    {
+        if(DEBUG_STACK_ANALYSIS)printf("\t\tpushCall_exit\n");
+        //take the current entry(point-1) and copy the data.
+        StackCallHolder *possibleIncoming = copyStackCallHolder(programPoints[point-1].next);
+        
+        if(DEBUG_STACK_ANALYSIS)printf("\t\t\tGenerating new Item\n");
+
+        StackCallHolder *generatedItem = NULL;
+        if(stmts[point/2]->inst->type == type)
+        {
+            generatedItem = newHolder(stmts[point/2]->inst,point,0,NULL);
+            StackCallHolder *temp = possibleIncoming;
+            char generatedItemExists = 0;
+            if(DEBUG_STACK_ANALYSIS)printf("\t\t\tChecking Generated Item\n");
+            while(temp != NULL && generatedItem == 0)
+            {
+                if(compareStackCallHolder(generatedItem,temp))
+                {
+                    generatedItemExists = 1;
+                }
+                else
+                {
+                    temp = temp->next;
+                }
+            }
+            if(generatedItemExists)
+            {
+                //the generated item exists in the possible incomimg,
+                //Tell make that item loop.
+                if(temp->isLooped != 1)
+                {
+                    temp->isLooped = 1;
+                    
+                }
+                
+            }
+            else
+        {
+            //add generated item to call.
+            if(possibleIncoming == NULL)
+            {
+                possibleIncoming = generatedItem;
+            }
+            else
+            {
+                generatedItem->next = possibleIncoming->next;
+                possibleIncoming->next = generatedItem;
+            }
+        }
+        
+        }
+        
+        if(DEBUG_STACK_ANALYSIS)printf("\t\t\tComparing output to current.\n");
+        //compare the current program point to possibleIncoming;
+        if(possibleIncoming == NULL && programPoints[point].next==NULL)
+        {
+            //no change if both empty
+            return 0;
+        }
+        else if(possibleIncoming == NULL)
+        {
+            //Intersection is null but current is not.
+            freeStackCallHolder(programPoints[point].next);
+            programPoints[point].next = NULL;
+            return 1;
+        }
+        else if(programPoints[point].next==NULL)
+        {
+            //program points was null but now has data.
+            programPoints[point].next = possibleIncoming;
+            return 1;
+        }
+        else
+        {
+            //check all nodes;
+            if(compareStackCallHolderSet(programPoints[point].next,possibleIncoming))
+            {
+                //nodes match, do nothing.
+                return 0;
+            }
+            else
+            {
+                //difference exists
+                freeStackCallHolder(programPoints[point].next);
+                programPoints[point].next = possibleIncoming;
+                return 1;
+            }
+        }
+    }
+    return 0;
+}
+
+void printStackCallHolderChain(StackCallHolder *source)
+{
+    if(source == NULL)
+    {
+        printf("{}.\n");
+    }
+    else
+    {
+        while(source != NULL)
+        {
+            printInstruction(source->inst);
+            printf(", ");
+
+            source = source->next;
+        }
+    }
+}
+
+/*
+Get the set of all calls in the program of the given type
+*/
+StackCallHolder* getAllTypeCalls(LabeledStatement **stmts, int size,char type)
+{
+    StackCallHolder *root,*currentNode;
+    root = NULL;
+    currentNode = NULL;
+    for (int i = 0; i < size; i++)
+    {
+        if(stmts[i]->inst->type == type)
+        {
+            //matching type
+            if(root == NULL)
+            {
+                //create new root
+                root = newHolder(stmts[i]->inst,i,0,NULL);
+                currentNode = root;
+            }
+            else
+            {
+                currentNode->next = newHolder(stmts[i]->inst,i,0,NULL);
+            }
+        }
+    }
+    return root;
+
 }
 
 /*
@@ -1370,7 +1617,75 @@ We will test a may and must analysis for this.
 This will return a list of all the push instructions that must have been run to reach this point.
 The idea being that we should see a similarity comparing the pull calls that must have been made as well.
 */
-void pushCallAnalysis(LabeledStatement **stmts, int size, Flows* flows)
+StackCallHolder* pushCallAnalysis(LabeledStatement **stmts, int size, Flows* flows)
+{
+    //Initalize program points to universal set(all push calls)
+    StackCallHolder *programPoints = (StackCallHolder*)(malloc(2 * size * sizeof(StackCallHolder)));
+    StackCallHolder *universalSet = getAllTypeCalls(stmts, size,2);//2=push calls
+    for (int i = 0; i < size; i++)
+    {
+        programPoints[i].inst = NULL;
+        programPoints[i].id = -1;
+        programPoints[i].isLooped = 0;
+        programPoints[i].next = copyStackCallHolder(universalSet);
+
+    }
+    
+    Flows* currentFlow = NULL;
+    int delta;
+
+    char change = 1;
+    int maxRuns = 100;
+    while(change == 1 && maxRuns > 0)
+    {
+        maxRuns--;
+        change = 0;
+        if(DEBUG_STACK_ANALYSIS) printf("Chaotic Iterations: %d.\n",maxRuns);
+        for (int i = 0; i < 2*size; i++)
+        {
+            if(DEBUG_STACK_ANALYSIS)printf("\tStatement %d\n",i);
+            if(i%2 == 0)
+            {
+                //even point = entry;
+                if(pushCallMust_entry(i,stmts,programPoints,flows))
+                {
+                    if(DEBUG_STACK_ANALYSIS)printf("\t\tPushCall_entry %d has Change\n",i);
+                    change = 1;
+                }
+                
+            }
+            else
+            {
+                //odd point = exit;
+                if(pushCallMust_exit(i,stmts,programPoints,flows,2))
+                {
+                    if(DEBUG_STACK_ANALYSIS)printf("\t\tpushCall_exit %d has Change\n",i);
+                    change = 1;
+                }
+                
+            }
+            
+        }
+
+    }
+    //Print
+    if(DEBUG_STACK_ANALYSIS)
+    {
+        for (int i = 0; i < size; i++)
+        {
+            printf("Instruction '%s' has:\n\tEntry:",stmts[i]->inst->name);
+            printStackCallHolderChain(programPoints[2*i].next);
+            printf("\n\tExit:");
+            printStackCallHolderChain(programPoints[2*i + 1].next);
+            printf("\n");
+        }
+    }
+    return programPoints;
+
+
+}
+
+void pullCallAnalysis(LabeledStatement **stmts, int size, Flows* flows)
 {
     //Initalize program points to empty ratio. No push calls, no Pop calls
     StackCallHolder *programPoints = (StackCallHolder*)(malloc(2 * size * sizeof(StackCallHolder)));
@@ -1399,9 +1714,9 @@ void pushCallAnalysis(LabeledStatement **stmts, int size, Flows* flows)
             if(i%2 == 0)
             {
                 //even point = entry;
-                if(SC_entry(i,stmts,programPoints,flows))
+                if(pushCallMust_entry(i,stmts,programPoints,flows))
                 {
-                    if(DEBUG_STACK_ANALYSIS)printf("\t\tSC_entry %d has Change\n",i);
+                    if(DEBUG_STACK_ANALYSIS)printf("\t\tPushCall_entry %d has Change\n",i);
                     change = 1;
                 }
                 
@@ -1409,9 +1724,9 @@ void pushCallAnalysis(LabeledStatement **stmts, int size, Flows* flows)
             else
             {
                 //odd point = exit;
-                if(SC_exit(i,stmts,programPoints,flows))
+                if(pushCallMust_exit(i,stmts,programPoints,flows,3))
                 {
-                    if(DEBUG_STACK_ANALYSIS)printf("\t\tSC_exit %d has Change\n",i);
+                    if(DEBUG_STACK_ANALYSIS)printf("\t\tpushCall_exit %d has Change\n",i);
                     change = 1;
                 }
                 
@@ -1424,12 +1739,69 @@ void pushCallAnalysis(LabeledStatement **stmts, int size, Flows* flows)
 
     for (int i = 0; i < size; i++)
     {
-        printf("Instruction '%s' has ratios:\n\tEntry: (%d, %d) = %d\n\tExit: (%d, %d) = %d\n",stmts[i]->inst->name,programPoints[2*i].pushes,programPoints[2*i].pops,programPoints[2*i].difference,programPoints[2*i+1].pushes,programPoints[2*i+1].pops,programPoints[2*i+1].difference);
+        printf("Instruction '%s' has:\n\tEntry:",stmts[i]->inst->name);
+        printStackCallHolderChain(programPoints[2*i].next);
+        printf("\n\tExit:");
+        printStackCallHolderChain(programPoints[2*i + 1].next);
+        printf("\n");
     }
 
 
 }
 
+/*
+Returrns the number of non-null instructions in the stack call holder
+*/
+int lenStackCallHolder(StackCallHolder *array)
+{
+    int counter = 0;
+    while(array != NULL)
+    {
+        if(array->inst != NULL)
+        {
+            counter++;
+        }
+        array = array->next;
+    }
+    return counter;
+}
+
+/*
+Main analysis question
+Takes a statement chain and uses reaching labels analysis to find the flows of the program.
+Uses the program flows to generate the stack call pushes.
+*/
+void stackCallAnalysis(LabeledStatement **stmts, int size)
+{
+    //Use reaching labels analysis to get the true flows of the program.
+    Flows* flows = getTrueFlows(stmts,size);
+
+    if(DEBUG_STACK_ANALYSIS)
+    {
+        printf("true flows created\n");
+        printFlows(flows);
+    }
+    //printf("\nRunning push call analysis.\n");
+    StackCallHolder* pushCalls = pushCallAnalysis(stmts,size,flows);
+
+
+    for (int i = 0; i < size; i++)
+    {
+        if(stmts[i]->inst->type == 3)//is pull call
+        {
+            if(lenStackCallHolder(pushCalls[2*i].next) + lenStackCallHolder(pushCalls[2*i+1].next) == 0)
+            {
+                printf("Waring, ");
+                printInstruction(stmts[i]->inst);
+                printf(" may be an out of bounds pull call.\n");
+            }
+        }
+    }
+
+    //printf("\nRunning pull call analysis.\n");
+    //pullCallAnalysis(stmts,size,flows);
+
+}
 
 
 

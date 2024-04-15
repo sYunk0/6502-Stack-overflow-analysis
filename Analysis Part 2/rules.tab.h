@@ -72,7 +72,8 @@ extern int yydebug;
     X = 273,                       /* X  */
     Y = 274,                       /* Y  */
     PLUS = 275,                    /* PLUS  */
-    MINUS = 276                    /* MINUS  */
+    MINUS = 276,                   /* MINUS  */
+    LINE_NUMBER = 277              /* LINE_NUMBER  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -81,7 +82,7 @@ extern int yydebug;
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 17 "rules.y"
+#line 18 "rules.y"
 
     int number;
     char name[50];
@@ -91,7 +92,7 @@ union YYSTYPE
     struct Label* lb;
     struct Variable* var;
 
-#line 95 "rules.tab.h"
+#line 96 "rules.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;

@@ -3,13 +3,14 @@
 #include <stdlib.h>
 #include "parseTree.h"
 #include "analysis.h"
-#define YYDEBUG 1
+//#define YYDEBUG 1
 
 extern int yylex();
 int yyerror(char*);
 
 ProgramTree* parseTree;
 char  parseError;
+int lineNumber;
 %}
 
 
@@ -24,8 +25,8 @@ char  parseError;
     struct Variable* var;
 }
 
-%token LABLE VARIABLE NUMBER INSTRUCTION LITERAL WHITESPACE NEWLINE COMMENT EMPTY_LABLE COMMA STRING ASSIGN SEGMENT BYTE RESERVE X Y PLUS MINUS
-%type <number> NUMBER 
+%token LABLE VARIABLE NUMBER INSTRUCTION LITERAL WHITESPACE NEWLINE COMMENT EMPTY_LABLE COMMA STRING ASSIGN SEGMENT BYTE RESERVE X Y PLUS MINUS LINE_NUMBER
+%type <number> NUMBER LINE_NUMBER NEWLINE
 %type <name> VARIABLE EMPTY_LABLE STRING KEYWORD_SEGMENT
 %type <instruction> INSTRUCTION
 %type <inst> INSTRUCTION_SET
@@ -40,9 +41,9 @@ prog
 
 STMTS    
     : STMT                  {addStatement(parseTree,$1);}
-    | STMTS NEWLINE STMT    {addStatement(parseTree,$3);}
-    | NEWLINE STMTS
-    | STMTS NEWLINE
+    | STMTS NEWLINE STMT    {addStatement(parseTree,$3);lineNumber=$2+1;}
+    | STMTS NEWLINE         {lineNumber=$2+1;}
+    | NEWLINE               {lineNumber=$1+1;}
     ;
 
 STMT    
@@ -55,20 +56,20 @@ STMT
     ;
 
 INSTRUCTION_SET
-    : INSTRUCTION NUMBER COMMA X            {$$=createInstruction_number_X($1,$2);}
-    | INSTRUCTION NUMBER COMMA Y            {$$=createInstruction_number_Y($1,$2);}
-    | INSTRUCTION VARIABLE COMMA X          {$$=createInstruction_variable_X($1,$2);}
-    | INSTRUCTION VARIABLE COMMA Y          {$$=createInstruction_variable_Y($1,$2);}
+    : INSTRUCTION NUMBER COMMA X            {$$=createInstruction_number_X($1,$2,lineNumber);}
+    | INSTRUCTION NUMBER COMMA Y            {$$=createInstruction_number_Y($1,$2,lineNumber);}
+    | INSTRUCTION VARIABLE COMMA X          {$$=createInstruction_variable_X($1,$2,lineNumber);}
+    | INSTRUCTION VARIABLE COMMA Y          {$$=createInstruction_variable_Y($1,$2,lineNumber);}
     
-    | INSTRUCTION VARIABLE PLUS NUMBER     {$$=createInstruction_relative_plus($1,$2,$4);}
-    | INSTRUCTION VARIABLE MINUS NUMBER     {$$=createInstruction_relative_minus($1,$2,$4);}
+    | INSTRUCTION VARIABLE PLUS NUMBER     {$$=createInstruction_relative_plus($1,$2,$4,lineNumber);}
+    | INSTRUCTION VARIABLE MINUS NUMBER     {$$=createInstruction_relative_minus($1,$2,$4,lineNumber);}
 
-    | INSTRUCTION NUMBER            {$$ = createInstruction_number($1,$2);}
-    | INSTRUCTION LITERAL NUMBER    {$$=createInstruction_literal($1,$3);}
-    | INSTRUCTION VARIABLE          {$$=createInstruction_variable_number($1,$2);}
-    | INSTRUCTION LITERAL VARIABLE  {$$=createInstruction_variable_literal($1,$3);}
-    | INSTRUCTION EMPTY_LABLE       {$$=createInstruction_variable_literal($1,$2);}
-    | INSTRUCTION                   {$$=createInstruction($1);}
+    | INSTRUCTION NUMBER            {$$ = createInstruction_number($1,$2,lineNumber);}
+    | INSTRUCTION LITERAL NUMBER    {$$=createInstruction_literal($1,$3,lineNumber);}
+    | INSTRUCTION VARIABLE          {$$=createInstruction_variable_number($1,$2,lineNumber);}
+    | INSTRUCTION LITERAL VARIABLE  {$$=createInstruction_variable_literal($1,$3,lineNumber);}
+    | INSTRUCTION EMPTY_LABLE       {$$=createInstruction_variable_literal($1,$2,lineNumber);}
+    | INSTRUCTION                   {$$=createInstruction($1,lineNumber);}
     ;
 
 ASSIGNMENT
@@ -113,33 +114,25 @@ int main(int argc, char** argv)
 {
     parseError = 0;
     parseTree = createProgramTree();
+    lineNumber = 1;
     //yydebug = YYDEBUG;
-    //yyin = fopen(argv[1], "r");
     yyparse();
     //fclose(yyin);
+    printf("\n");
 
     //printParseTree(parseTree);
     if(parseError)
     {
-        printf("Error while parsing file.");
+        printf("Could not parse file.\n");
     }
     else
     {
         //Rest of the analysis code;
+        
         int size = 0;
         LabeledStatement **analysis_stmts = buildProgramBlocks(parseTree,&size);
-        printf("\n");
-        //printLabeledStatements(analysis_stmts,size);
-        //printf("\n");
-        printf("Performing Stack Analysis\n");
         stackCallAnalysis(analysis_stmts,size);
-        //LabelChain** RL = ReachingLabelsAnalysis(analysis_stmts,size);
-        //printf("Printing Results\n");
-        //printf("\nReaching Labels:\n");
-        //printReachingLabelsAnswer(analysis_stmts,RL,size);
-
-        //printf("\n\nRTS return to labels:\n");
-        //printSubroutineCallsToReturnTo(analysis_stmts,RL,size);
+        
 
         freeLabeledStatements(analysis_stmts,size);
     }

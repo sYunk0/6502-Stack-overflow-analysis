@@ -43,6 +43,7 @@ typedef struct Instruction
 
     char X_or_Y;// 0 if x, 1 if y
     int value;
+    int lineNumber;
 
 }Instruction;
 
@@ -155,7 +156,7 @@ char getInstructionType(char inst[])
     }
 }
 
-Instruction* createInstruction_number(char name[], int val)
+Instruction* createInstruction_number(char name[], int val, int lineNumber)
 {
     Instruction* temp = (Instruction*)(malloc(1 * sizeof(Instruction)));
     temp->format = 0;
@@ -167,11 +168,12 @@ Instruction* createInstruction_number(char name[], int val)
     temp->type = getInstructionType(temp->name);
 
     temp->value = val;
+    temp->lineNumber = lineNumber;
     if(DEBUG_OUPUT) printf("Instruction(%s) %d -> %d.\n",temp->name,temp->type, temp->value);
     return temp;
 }
 
-Instruction* createInstruction_literal(char name[], int val)
+Instruction* createInstruction_literal(char name[], int val, int lineNumber)
 {
     Instruction* temp = (Instruction*)(malloc(1 * sizeof(Instruction)));
     temp->format = 2;
@@ -181,13 +183,14 @@ Instruction* createInstruction_literal(char name[], int val)
     temp->name[2] = name[2];
     temp->name[3] = 0;
     temp->type = getInstructionType(temp->name);
+    temp->lineNumber = lineNumber;
 
     temp->value = val;
     if(DEBUG_OUPUT)  printf("Instruction(%s) %d -> %d.\n",temp->name,temp->type, temp->value);
     return temp;
 }
 
-Instruction* createInstruction_variable_number(char inst[], char name[] )
+Instruction* createInstruction_variable_number(char inst[], char name[] , int lineNumber)
 {
     Instruction* temp = (Instruction*)(malloc(1 * sizeof(Instruction)));
     temp->format = 1;
@@ -197,13 +200,14 @@ Instruction* createInstruction_variable_number(char inst[], char name[] )
     temp->name[2] = inst[2];
     temp->name[3] = 0;
     temp->type = getInstructionType(temp->name);
+    temp->lineNumber = lineNumber;
 
     strcpy(temp->address,name);
     if(DEBUG_OUPUT)  printf("Instruction(%s) %d -> %s.\n",temp->name,temp->type, temp->address);
     return temp;
 }
 
-Instruction* createInstruction_variable_literal(char inst[], char name[] )
+Instruction* createInstruction_variable_literal(char inst[], char name[], int lineNumber )
 {
     Instruction* temp = (Instruction*)(malloc(1 * sizeof(Instruction)));
     temp->format = 3;
@@ -213,13 +217,14 @@ Instruction* createInstruction_variable_literal(char inst[], char name[] )
     temp->name[2] = inst[2];
     temp->name[3] = 0;
     temp->type = getInstructionType(temp->name);
+    temp->lineNumber = lineNumber;
 
     strcpy(temp->address,name);
     if(DEBUG_OUPUT)  printf("Instruction(%s) %d -> %s.\n",temp->name,temp->type, temp->address);
     return temp;
 }
 
-Instruction* createInstruction_variable_X(char inst[], char name[])
+Instruction* createInstruction_variable_X(char inst[], char name[], int lineNumber)
 {
     Instruction* temp = (Instruction*)(malloc(1 * sizeof(Instruction)));
     temp->format = 6;
@@ -231,13 +236,14 @@ Instruction* createInstruction_variable_X(char inst[], char name[])
     temp->type = getInstructionType(temp->name);
     temp->value = 0;
     temp->X_or_Y = 0;
+    temp->lineNumber = lineNumber;
 
     strcpy(temp->address,name);
     if(DEBUG_OUPUT)  printf("Instruction(%s) %d -> %s,X.\n",temp->name,temp->type, temp->address);
     return temp;
 }
 
-Instruction* createInstruction_variable_Y(char inst[], char name[])
+Instruction* createInstruction_variable_Y(char inst[], char name[], int lineNumber)
 {
     Instruction* temp = (Instruction*)(malloc(1 * sizeof(Instruction)));
     temp->format = 8;
@@ -249,13 +255,14 @@ Instruction* createInstruction_variable_Y(char inst[], char name[])
     temp->type = getInstructionType(temp->name);
     temp->value = 0;
     temp->X_or_Y = 1;
+    temp->lineNumber = lineNumber;
 
     strcpy(temp->address,name);
     if(DEBUG_OUPUT)  printf("Instruction(%s) %d -> %s,Y.\n",temp->name,temp->type, temp->address);
     return temp;
 }
 
-Instruction* createInstruction_number_X(char inst[], int val)
+Instruction* createInstruction_number_X(char inst[], int val, int lineNumber)
 {
     Instruction* temp = (Instruction*)(malloc(1 * sizeof(Instruction)));
     temp->format = 5;
@@ -267,12 +274,13 @@ Instruction* createInstruction_number_X(char inst[], int val)
     temp->type = getInstructionType(temp->name);
     temp->value = val;
     temp->X_or_Y = 0;
+    temp->lineNumber = lineNumber;
 
     if(DEBUG_OUPUT)  printf("Instruction(%s) %d -> %d,X.\n",temp->name,temp->type, temp->value);
     return temp;
 }
 
-Instruction* createInstruction_number_Y(char inst[], int val)
+Instruction* createInstruction_number_Y(char inst[], int val, int lineNumber)
 {
     Instruction* temp = (Instruction*)(malloc(1 * sizeof(Instruction)));
     temp->format = 7;
@@ -284,12 +292,13 @@ Instruction* createInstruction_number_Y(char inst[], int val)
     temp->type = getInstructionType(temp->name);
     temp->value = val;
     temp->X_or_Y = 1;
+    temp->lineNumber = lineNumber;
 
     if(DEBUG_OUPUT)  printf("Instruction(%s) %d -> %d,Y.\n",temp->name,temp->type, temp->value);
     return temp;
 }
 
-Instruction* createInstruction_relative_plus(char inst[],char name1[] ,int val)
+Instruction* createInstruction_relative_plus(char inst[],char name1[] ,int val, int lineNumber)
 {
     Instruction* temp = (Instruction*)(malloc(1 * sizeof(Instruction)));
     temp->format = 9;
@@ -302,12 +311,13 @@ Instruction* createInstruction_relative_plus(char inst[],char name1[] ,int val)
     temp->value = val;
 
     strcpy(temp->address,name1);
+    temp->lineNumber = lineNumber;
 
     if(DEBUG_OUPUT)  printf("Instruction(%s) %d -> %s+%d.\n",temp->name,temp->type, temp->address,temp->value);
     return temp;
 }
 
-Instruction* createInstruction_relative_minus(char inst[],char name1[] ,int val)
+Instruction* createInstruction_relative_minus(char inst[],char name1[] ,int val, int lineNumber)
 {
     Instruction* temp = (Instruction*)(malloc(1 * sizeof(Instruction)));
     temp->format = 10;
@@ -320,12 +330,13 @@ Instruction* createInstruction_relative_minus(char inst[],char name1[] ,int val)
     temp->value = val;
 
     strcpy(temp->address,name1);
+    temp->lineNumber = lineNumber;
 
     if(DEBUG_OUPUT)  printf("Instruction(%s) %d -> %s-%d.\n",temp->name,temp->type, temp->address,temp->value);
     return temp;
 }
 
-Instruction* createInstruction(char inst[])
+Instruction* createInstruction(char inst[], int lineNumber)
 {
     Instruction* temp = (Instruction*)(malloc(1 * sizeof(Instruction)));
     temp->format = 4;
@@ -337,6 +348,7 @@ Instruction* createInstruction(char inst[])
 
     temp->type = getInstructionType(temp->name);
     temp->value = 0;
+    temp->lineNumber = lineNumber;
     if(DEBUG_OUPUT)  printf("Instruction(%s) %d.\n",temp->name,temp->type);
     return temp;
 }
@@ -513,37 +525,37 @@ void printInstruction(Instruction* inst)
     switch (inst->format)
     {
     case 0://address
-        printf("Instruction(%s): %d\n",inst->name,inst->value);
+        printf("Instruction(%s): %d @ line: %d",inst->name,inst->value,inst->lineNumber);
         break;
     case 1://variable address type
-        printf("Instruction(%s): %s\n",inst->name,inst->address);
+        printf("Instruction(%s): %s @ line: %d",inst->name,inst->address,inst->lineNumber);
         break;
     case 2://numeric
-        printf("Instruction(%s): #%d\n",inst->name,inst->value);
+        printf("Instruction(%s): #%d @ line: %d",inst->name,inst->value,inst->lineNumber);
         break;
     case 3://var numeric
-        printf("Instruction(%s): #%s\n",inst->name,inst->address);
+        printf("Instruction(%s): #%s @ line: %d",inst->name,inst->address,inst->lineNumber);
         break;
     case 5://abs_x,number
-        printf("Instruction(%s): %d,X\n",inst->name,inst->value);
+        printf("Instruction(%s): %d,X @ line: %d",inst->name,inst->value,inst->lineNumber);
         break;
     case 6://abs_x,var
-        printf("Instruction(%s): %s,X\n",inst->name,inst->address);
+        printf("Instruction(%s): %s,X @ line: %d",inst->name,inst->address,inst->lineNumber);
         break;
     case 7://abs_y,number
-        printf("Instruction(%s): %d,Y,\n",inst->name,inst->value);
+        printf("Instruction(%s): %d,Y @ line: %d",inst->name,inst->value,inst->lineNumber);
         break;
     case 8://vabs_y,var
-        printf("Instruction(%s): %s,Y\n",inst->name,inst->address);
+        printf("Instruction(%s): %s,Y @ line: %d",inst->name,inst->address,inst->lineNumber);
         break;
     case 9://relative plus
-        printf("Instruction(%s): %s+%d\n",inst->name,inst->address,inst->value);
+        printf("Instruction(%s): %s+%d @ line: %d",inst->name,inst->address,inst->value,inst->lineNumber);
         break;
     case 10://relative minus
-        printf("Instruction(%s): %s-%d\n",inst->name,inst->address,inst->value);
+        printf("Instruction(%s): %s-%d @ line: %d",inst->name,inst->address,inst->value,inst->lineNumber);
         break;
     default:
-        printf("Instruction(%s)\n",inst->name);
+        printf("Instruction(%s) @ line: %d",inst->name,inst->lineNumber);
     
         break;
     }
@@ -577,6 +589,7 @@ void printStatement(Statement* stmt)
     {
     case 0:
         printInstruction(stmt->inst);
+        printf("\n");
         break;
     case 1:
         printLable(stmt->lb);
