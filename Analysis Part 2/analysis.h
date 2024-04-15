@@ -54,6 +54,24 @@ typedef struct StackCallRatio
     int difference;
 }StackCallRatio;
 
+typedef struct StackCallHolder
+{
+    Instruction *inst;
+    int id;
+    char isLooped;
+    struct StackCallHolder* next;
+}StackCallHolder;
+
+StackCallHolder* newHolder(Instruction* inst, int id, char isLooped, StackCallHolder *next)
+{
+    StackCallHolder *temp = (StackCallHolder*)(malloc(1 * sizeof(StackCallHolder)));
+    temp->inst= inst;
+    temp->id = id;
+    temp->isLooped = isLooped;
+    temp->next = next;
+    return temp;
+}
+
 StackCallRatio* newRatio()
 {
     StackCallRatio* temp = (StackCallRatio*)(malloc(1 * sizeof(StackCallRatio)));
@@ -1227,7 +1245,190 @@ void stackCallAnalysis(LabeledStatement **stmts, int size)
 
 }
 
+void freeStackCallHolder(StackCallHolder* source)
+{
+    //free the chain without freeing the asscsiated instructions.
+    if(source == NULL)
+    {
+        return;
+    }
+    else
+    {
+        StackCallHolder* temp;
+        while(source != NULL)
+        {
+            temp = source;
+            source = source->next;
+            free(temp);
+        }
+    }
+}
 
+StackCallHolder* copyStackCallHolder(StackCallHolder* source)
+{
+    StackCallHolder *temp = newHolder(NULL,-1,0,NULL);
+    if(source->inst == NULL)
+    {
+        return temp;
+    }
+    else
+    {
+        temp->inst= source->inst;
+        temp->id = source->id;
+        temp->isLooped = source->isLooped;
+        temp->next = source->next;
+        StackCallHolder *end = temp->next;
+        source = source->next;
+        while(source != NULL)
+        {
+            end->next = newHolder(source->inst,source->id,source->isLooped,NULL);
+            end = end->next;
+            source = source->next;
+        }
+        return temp;
+    }
+}
+
+/*
+Intersect the two stack call holder chains so that dest contains only elements that exist in source
+
+Return 1 if changes have been made
+return 0 if dest is a subset of source.
+*/
+char intersectStackCallHolder(StackCallHolder *source, StackCallHolder **dest)
+{
+    //make basic checks on source and dest
+    if(source == NULL)
+    {
+        if(*dest == NULL)
+        {
+            //Source and dest are both empty
+            return 0;
+        }
+        else
+        {
+            //dest must become empty.
+            freeStackCallHolder(*dest);
+            *dest = NULL;
+            return 1;
+        }
+    }
+    else if(*dest == NULL)
+    {
+        return 0;
+    }
+    else
+    {
+        //dest and source are not empty
+    }
+}
+
+char pushCallMust_entry(int point, LabeledStatement** stmts, StackCallHolder *programPoints, Flows* flows)
+{
+    if(point == 0)
+    {
+        programPoints[0].inst = NULL;
+        programPoints[0].id = -1;
+        programPoints[0].isLooped = 0;
+        programPoints[0].next = NULL;
+        return 0;
+    }
+    else if(point %2 == 0)//is even
+    {
+        StackCallHolder *possibleIncoming = NULL;
+        char hasData = 0;
+        //intersect all incoming flows
+        while(flows != NULL)
+        {
+            if(flows->to == point/2)
+            {
+                if(hasData == 0)
+                {
+                    //make this our new posible incoming flow
+                    possibleIncoming = copyStackCallHolder(programPoints + 2*(flows->from)+1);
+                    hasData = 1;
+                }
+                else
+                {
+                    //intersect possible incoming with the current point
+                    if(possibleIncoming != NULL)//not empty intersection.
+                    {
+                        //intersect possible incoming with the current program points
+                    }
+                }
+
+            }
+            flows = flows->next;
+        }
+    }
+}
+
+/*
+Given a program and it's flows, for each program point, what are the labels where a push call has been made.
+
+We will test a may and must analysis for this.
+This will return a list of all the push instructions that must have been run to reach this point.
+The idea being that we should see a similarity comparing the pull calls that must have been made as well.
+*/
+void pushCallAnalysis(LabeledStatement **stmts, int size, Flows* flows)
+{
+    //Initalize program points to empty ratio. No push calls, no Pop calls
+    StackCallHolder *programPoints = (StackCallHolder*)(malloc(2 * size * sizeof(StackCallHolder)));
+    for (int i = 0; i < size; i++)
+    {
+        programPoints[i].inst = NULL;
+        programPoints[i].id = -1;
+        programPoints[i].isLooped = 0;
+        programPoints[i].next = NULL;
+
+    }
+    
+    Flows* currentFlow = NULL;
+    int delta;
+
+    char change = 1;
+    int maxRuns = 5;
+    while(change == 1 && maxRuns > 0)
+    {
+        maxRuns--;
+        change = 0;
+        if(DEBUG_STACK_ANALYSIS) printf("Chaotic Iterations: %d.\n",maxRuns);
+        for (int i = 0; i < 2*size; i++)
+        {
+            if(DEBUG_STACK_ANALYSIS)printf("\tStatement %d\n",i);
+            if(i%2 == 0)
+            {
+                //even point = entry;
+                if(SC_entry(i,stmts,programPoints,flows))
+                {
+                    if(DEBUG_STACK_ANALYSIS)printf("\t\tSC_entry %d has Change\n",i);
+                    change = 1;
+                }
+                
+            }
+            else
+            {
+                //odd point = exit;
+                if(SC_exit(i,stmts,programPoints,flows))
+                {
+                    if(DEBUG_STACK_ANALYSIS)printf("\t\tSC_exit %d has Change\n",i);
+                    change = 1;
+                }
+                
+            }
+            
+        }
+
+    }
+    //Print
+
+    for (int i = 0; i < size; i++)
+    {
+        printf("Instruction '%s' has ratios:\n\tEntry: (%d, %d) = %d\n\tExit: (%d, %d) = %d\n",stmts[i]->inst->name,programPoints[2*i].pushes,programPoints[2*i].pops,programPoints[2*i].difference,programPoints[2*i+1].pushes,programPoints[2*i+1].pops,programPoints[2*i+1].difference);
+    }
+
+
+}
 
 
 
