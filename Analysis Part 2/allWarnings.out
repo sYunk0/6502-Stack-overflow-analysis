@@ -1,0 +1,11 @@
+                                        
+Waring, Instruction(PLA) @ line: 10 may be an out of bounds pull call.
+Waring, Instruction(PLA) @ line: 11 may be an out of bounds pull call.
+Waring, Instruction(PLA) @ line: 12 may be an out of bounds pull call.
+Waring, Instruction(PLA) @ line: 13 may be an out of bounds pull call.
+Waring, Instruction(PHA) @ line: 14 may be an out of bounds pull call.
+Waring, Instruction(PLA) @ line: 15 may be an out of bounds pull call.
+Waring, Instruction(PLA) @ line: 16 may be an out of bounds pull call.
+Waring, Instruction(PLA) @ line: 17 may be an out of bounds pull call.
+
+Done.

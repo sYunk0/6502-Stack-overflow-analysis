@@ -1533,7 +1533,7 @@ char pushCallMust_exit(int point, LabeledStatement** stmts, StackCallHolder *pro
         else if(possibleIncoming == NULL)
         {
             //Intersection is null but current is not.
-            freeStackCallHolder(programPoints[point].next);
+            //freeStackCallHolder(programPoints[point].next);
             programPoints[point].next = NULL;
             return 1;
         }
@@ -1617,7 +1617,7 @@ We will test a may and must analysis for this.
 This will return a list of all the push instructions that must have been run to reach this point.
 The idea being that we should see a similarity comparing the pull calls that must have been made as well.
 */
-StackCallHolder* pushCallAnalysis(LabeledStatement **stmts, int size, Flows* flows)
+StackCallHolder* pushCallAnalysis(LabeledStatement **stmts, int size, Flows* flows,char type)
 {
     //Initalize program points to universal set(all push calls)
     StackCallHolder *programPoints = (StackCallHolder*)(malloc(2 * size * sizeof(StackCallHolder)));
@@ -1657,7 +1657,7 @@ StackCallHolder* pushCallAnalysis(LabeledStatement **stmts, int size, Flows* flo
             else
             {
                 //odd point = exit;
-                if(pushCallMust_exit(i,stmts,programPoints,flows,2))
+                if(pushCallMust_exit(i,stmts,programPoints,flows,type))
                 {
                     if(DEBUG_STACK_ANALYSIS)printf("\t\tpushCall_exit %d has Change\n",i);
                     change = 1;
@@ -1681,70 +1681,6 @@ StackCallHolder* pushCallAnalysis(LabeledStatement **stmts, int size, Flows* flo
         }
     }
     return programPoints;
-
-
-}
-
-void pullCallAnalysis(LabeledStatement **stmts, int size, Flows* flows)
-{
-    //Initalize program points to empty ratio. No push calls, no Pop calls
-    StackCallHolder *programPoints = (StackCallHolder*)(malloc(2 * size * sizeof(StackCallHolder)));
-    for (int i = 0; i < size; i++)
-    {
-        programPoints[i].inst = NULL;
-        programPoints[i].id = -1;
-        programPoints[i].isLooped = 0;
-        programPoints[i].next = NULL;
-
-    }
-    
-    Flows* currentFlow = NULL;
-    int delta;
-
-    char change = 1;
-    int maxRuns = 5;
-    while(change == 1 && maxRuns > 0)
-    {
-        maxRuns--;
-        change = 0;
-        if(DEBUG_STACK_ANALYSIS) printf("Chaotic Iterations: %d.\n",maxRuns);
-        for (int i = 0; i < 2*size; i++)
-        {
-            if(DEBUG_STACK_ANALYSIS)printf("\tStatement %d\n",i);
-            if(i%2 == 0)
-            {
-                //even point = entry;
-                if(pushCallMust_entry(i,stmts,programPoints,flows))
-                {
-                    if(DEBUG_STACK_ANALYSIS)printf("\t\tPushCall_entry %d has Change\n",i);
-                    change = 1;
-                }
-                
-            }
-            else
-            {
-                //odd point = exit;
-                if(pushCallMust_exit(i,stmts,programPoints,flows,3))
-                {
-                    if(DEBUG_STACK_ANALYSIS)printf("\t\tpushCall_exit %d has Change\n",i);
-                    change = 1;
-                }
-                
-            }
-            
-        }
-
-    }
-    //Print
-
-    for (int i = 0; i < size; i++)
-    {
-        printf("Instruction '%s' has:\n\tEntry:",stmts[i]->inst->name);
-        printStackCallHolderChain(programPoints[2*i].next);
-        printf("\n\tExit:");
-        printStackCallHolderChain(programPoints[2*i + 1].next);
-        printf("\n");
-    }
 
 
 }
@@ -1782,14 +1718,19 @@ void stackCallAnalysis(LabeledStatement **stmts, int size)
         printFlows(flows);
     }
     //printf("\nRunning push call analysis.\n");
-    StackCallHolder* pushCalls = pushCallAnalysis(stmts,size,flows);
+    StackCallHolder* pushCalls = pushCallAnalysis(stmts,size,flows,2);
+    StackCallHolder* pullCalls = pushCallAnalysis(stmts,size,flows,3);
 
 
+    int pulls,pushes;
     for (int i = 0; i < size; i++)
     {
-        if(stmts[i]->inst->type == 3)//is pull call
+        char t= stmts[i]->inst->type;
+        if(t == 3 || t == 2 || t == 4 || t == 5)//is pull call
         {
-            if(lenStackCallHolder(pushCalls[2*i].next) + lenStackCallHolder(pushCalls[2*i+1].next) == 0)
+            pushes = lenStackCallHolder(pushCalls[2*i+1].next);
+            pulls = lenStackCallHolder(pullCalls[2*i+1].next);
+            if( pushes != pulls )
             {
                 printf("Waring, ");
                 printInstruction(stmts[i]->inst);

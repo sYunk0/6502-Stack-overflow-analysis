@@ -1484,7 +1484,7 @@ yyreturnlab:
 int yyerror(char* msg)
 {
     parseError = 1;
-    printf("Error: %s",msg);
+    printf("Error: %s\n",msg);
     return 0;
 }
 
