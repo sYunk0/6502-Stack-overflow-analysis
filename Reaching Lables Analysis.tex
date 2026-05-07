@@ -1,0 +1,256 @@
+\documentclass[a4paper,12pt]{article} % The document class with options
+\usepackage[T1]{fontenc}
+\usepackage{url}
+\usepackage{amsmath}
+\usepackage{amsfonts}
+
+
+\begin{document}
+\title{COP 5021 Stack Analysis}
+\author{Samuel Yunker}
+\date{15 April 2024}
+
+\maketitle
+\section{Introduction}
+My original proposal sought to identify possible location in 6502 assembly code where the user may have misused the stack.
+The original plan was to search the file for areas where the number of push calls exceeded the number of pull calls.
+Unfortunately, due to the possible scenarios that a user can make with stack calls I was unable to create such an algorithm.
+
+\section{Language}
+The general structure of a 6502 program is a set of user defined labels that are assigned to an instruction.
+Labels are used so that when a branch or jump is taken, the user does not need to figure out the exact byte offset of the instruction while writing the program.
+Instead, the compiler takes the labels and at compile time, any instruction that calls on a label is automatically given the byte offset of the instruction with that label.
+
+
+
+
+\section{Flow Analysis}
+One peculiarity of assembly is the flows.
+Like any language that uses functions, 6502 assembly allows for instructions that save the current program counter and jump to a new location.
+Using a return instruction, the user can return back to the subroutine call they entered.
+The jump to subroutine\texttt{JSR} is used to enter a subroutine while the return from subroutine \texttt{RTS} is used to return to the last subroutine call.
+
+Labels are used to define the start of a subroutine, but labels are also used to define all other branch points in a program.
+One complexity this adds is that a single \texttt{RTS} may return to multiple \texttt{JSR} instructions with different labels.
+In order to perform any in depth analysis, it is necessary to know where each of the \texttt{RTS} instruction can return to.
+
+What we want to know is what labels that are used by \texttt{JSR} instructions reach what \texttt{RTS} instructions.
+A more formal question is as follows:
+\vspace{3mm}
+\noindent
+"For each program point, what are all the possible labels that can lead to that point?"
+\vspace{3mm}
+
+\subsection{Reaching Labels Analysis}
+To start our analysis we first create a trivial flow where each instruction flows as it should except for RTS.
+A jump instruction flows from itself to it's label.
+A branch instruction flows from itself to it's label as well as the next statement if the branch was not taken.
+A JSR instruction flows as a branch does since we expect to return back to the instruction to continue.
+The RTS instruction flows to the end of the program, implemented as '-1' since we do not yet know where it could return to.
+All other instructions flow to the next instruction.
+We can then define our "Reaching Labels"(RL) analysis as follows:
+
+\begin{noindent}
+\\
+Let  \texttt{Instructions} be the set of all instructions in the program.\\
+Let  \texttt{Labels} be the set of all user defined labels in the program.\\
+Let $\ell$ be the line number of an instruction.\\
+Let $Block \in  \texttt{Instructions} \times\mathcal{P}( \texttt{Labels})$ be the set of instructions in the program paired with their respective user defined labels.\\
+Let $Block.inst \in  \texttt{Instructions}$ be the instruction mapped to the given Block.\\
+Let $Block.labs \in  \mathcal{P}( \texttt{Labels})$ be the the set of labels mapped to the given Block.\\
+Let $[Block]^{\ell}$ be the instruction with it's user defined label that occurs at line number $\ell$.
+Let our property space be $\sqcup = \cup$.
+\end{noindent}
+
+$RLentry$ is defined as:
+\begin{equation}
+\begin{split}
+	RLentry(\ell) =	& \texttt{if } \ell =init(S_{\star}) \texttt{ then} \{\} \\
+				& \texttt{else } \bigcup_{ \forall (\ell ', \ell) \in flow(S_{\star})} \{RLexit(\ell ')\}
+\end{split}
+\end{equation}
+
+$RLexit$ is defined as:
+\begin{equation}
+RLexit(\ell) =\left(RLentry(\ell)  - killRL([Block]^{\ell})\right) \cup genRL([Block]^{\ell})
+\end{equation}
+
+$killRL:Block \rightarrow \mathcal{P}( \texttt{Labels})$ can be defined as:
+\begin{equation}
+\begin{split}
+	killRL(Block) =	& \texttt{if } Block.inst =\texttt{RTS then } \mathcal{P}( \texttt{Labels}) \\
+				& \texttt{else }  \{\} 
+\end{split}
+\end{equation}
+
+$genRL:Block \rightarrow \mathcal{P}( \texttt{Labels})$ can be defined as:
+\begin{equation}
+	genRL(Block) = Block.labs
+\end{equation}
+
+
+We can compute this analysis using Chaotic Iterations.
+Once this analysis question has been answered, we can find all the labels that reach an \texttt{RTS} instruction and intersect with the set of all labels called by a \texttt{JSR} instruction.
+This will give us a set of possible \texttt{JSR} instructions that could call and return from that the given\texttt{RTS} instruction.
+
+We can finish our flow analysis by removing the invalid flows from the \texttt{RTS} instructions and adding the flows as found above.
+
+
+
+
+\section{Stack Analysis}
+With our flows defined, we can move to more in depth analysis.
+Our original question asked this:
+\vspace{3mm}
+\noindent
+"For each program point, what are the possible ratios of stack pushes to stack pops?"
+\vspace{3mm}
+
+This analysis would look for any configuration of the program that does not have a balanced ratio. 
+When these areas are found, we can check for an excess of pushes to pops in order to track where stack overflow might occur.
+Checking for an excess of pops to pushes can also verify if stack underflow might occur.
+
+My first attempt at this question tried to take the literal path and use an integer to keep track of the number of push and pull calls.
+This attempt was not able to reach a fixed point thus ended quickly.
+
+My second attempt was to use a must analysis to keep track of each push and pop instruction that is called.
+In this attempt I changed how I would record a ratio.
+
+\subsection{Pull Call Analysis}
+This analysis is a must analysis and uses a parameter space of the instruction calls for each \texttt{PHA} instruction.
+We can define the analysis as follows
+
+\begin{noindent}
+\\
+Let  \texttt{Instructions} be the set of all instructions in the program.\\
+Let $\ell$ be the line number of an instruction.\\
+Let $Block \in  \texttt{Instructions} $ be the set of instructions in the program.\\
+Let $[Block]^{\ell}$ be the instruction that occurs at line number $\ell$.
+Let our property space be $\sqcup = \cap$.
+\end{noindent}
+
+$PullCall_{entry}$ is defined as:
+\begin{equation}
+\begin{split}
+    PullCall_{entry}(\ell) =	& \texttt{if } \ell =init(S_{\star}) \texttt{ then} \{\} \\
+                & \texttt{else } \bigcap_{ \forall (\ell ', \ell) \in flow(S_{\star})} \{PullCall_{exit}(\ell ')\}
+\end{split}
+\end{equation}
+
+$PullCall_{exit}$ is defined as:
+\begin{equation}
+    PullCall_{exit}(\ell) =\left(RLentry(\ell)  - kill_{PullCall}([Block]^{\ell})\right) \cup gen_{PullCall}([Block]^{\ell})
+\end{equation}
+
+$kill_{PullCall}:Block \rightarrow (\texttt{Instruction} \times \mathbb{N})$ can be defined as:
+\begin{equation}
+    kill_{PullCall}(Block) =	\{\} 
+\end{equation}
+
+$gen_{PullCall}:Block \rightarrow (\texttt{Instruction} \times \mathbb{N})$ can be defined as:
+\begin{equation}
+    \begin{split}
+        gen_{PullCall}(Block) = & \texttt{if} Block.inst = \texttt{PLA then} (Block.inst,\ell)\\
+                                & \texttt{else } \{\} 
+    \end{split}
+\end{equation}
+
+\subsection{Push Call Analysis}
+The Push Call Analysis is the same as the Pull Call Analysis but then $gen_{PushCall}$ function \texttt{PHA} instead of  \texttt{PLA}.
+This can be easily implemented in code by passing an additional argument on what type of instruction to check for.
+
+\subsection{Checking Ratios}
+Once both the push and pull analysis have been performed we can then proceed to check the ratios.
+At each instruction that uses the stack, we can check to see if there is an even number of instructions that push to the stack and pull from the stack.
+
+
+
+
+\section{Architecture}
+
+This tool was built in C using Flex and Bison in a WSL environment.
+The shell script \texttt{sh comp.sh} can be used to build the tool directly with the file name \textit{output}.
+It is also possible to compile manually with the following commands:
+
+\begin{minipage}{.9\textwidth}
+\texttt{flex rules.l}\\
+\texttt{bison -d rules.y}\\
+\texttt{gcc lex.yy.c rules.tab.c parseTree.h analysis.h -o fileName -ll}\\
+\end{minipage}
+
+Two libraries are required to build the tool:
+\begin{itemize}
+	\item Flex
+	\item Bison
+\end{itemize}
+
+\subsection{Flex}
+The Fast Lexical Analyzer Generator(Flex) was used to scan the input to create tokens for parsing.
+Flex can be installed via the commands:
+
+\begin{minipage}{10cm}
+\texttt{sudo apt-get update}
+
+\texttt{sudo apt-get install flex}
+\end{minipage}
+
+To better understand Flex I used on online web document\cite{FlexManual}.
+Flex is used in the tool to generate the tokens for the inputs and be able to pass along information about those tokens to Bison.
+
+\subsection{Bison}
+Bison is a parser that can intake the tokens generated by Flex and use them in grammar rules defined by the user.
+Bison can be installed via the commands:
+
+\begin{minipage}{10cm}
+\texttt{sudo apt-get update}
+
+\texttt{sudo apt-get install bison}
+\end{minipage}
+
+To better understand Bison I used on online web document\cite{BisonManual}.
+Bison is used to read in the tokens from Flex and assign them to patterns.
+When Bison observes certain patterns, it will call user defined procedures and pass the grammar productions to the stack for later use. 
+
+\subsection{Implementation}
+I was able to implement the project in C using linked lists as sets.
+I cannot grantee the optimization of my code since I was going for readability over speed.
+All parameter spaces are implemented as structs, either as a linked list or another linked list structure holds the data type.
+
+
+\section{Testing}
+I tested my project with 5 different files.
+\begin{itemize}
+    \item \texttt{basic.asm} is the smallest file that should pass all tests.
+    It contains all possible \texttt{JSR} and \texttt{RTS} patterns that I could think of.
+    This file was mainly used to test the flow analysis.
+    \item \texttt{badSyntax.asm} is a file that will not compile.
+    I use it as an example of what the compiler will do if the assembly file is not correct.
+    \item \texttt{allWarnings.asm} is a file will a stack overflow problem.
+    This file was used to test the cases were there will be an overflow.
+    \item \texttt{test.asm} and \texttt{Crane.asm} are two 6502 assembly files that I created for personal projects.
+    Both files are part of a full NES 6502 game that I compile and run on an emulator.
+    Even though neither have stack overflow errors, both give warnings when used with this tool.
+\end{itemize}
+All files and their associated outputs are labeled as \texttt{filename.out}.
+
+\section{Soundness}
+The tool is stable for all tested files and the few test files that are not included.
+I debated between implementing this analysis as a may analysis or a must analysis.
+Once implemented, I decided on using a must analysis as this would ensure that any possible area where the ratios are uneven is counted.
+Every pull instruction \textbf{must} have a equal number of push instructions before it.
+
+I found that because this analysis is implemented as a must analysis there will be false positives.
+Even when I know that there should no be any imbalances in the ratio, the program was still flagged as having an imbalance.
+With this in mind, I reworked the output of the tool in give warnings to the user marking the instruction and line number where overflow issues might occur.
+This means that this tool can only be used as a suggestion instead of actually detecting all faults in a program.
+
+\newpage
+\bibliographystyle{plain}
+\bibliography{refs.bib}
+
+
+\end{document}
+
+
+
+\end{document}
