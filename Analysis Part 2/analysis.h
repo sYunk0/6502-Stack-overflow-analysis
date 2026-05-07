@@ -552,7 +552,7 @@ LabeledStatement ** buildProgramBlocks(ProgramTree *prgm, int* size_ptr)
     // the array is stored in stmts_array;
     if(counter == 0)
     {
-        printf("Error, the program is empty.\n");
+        printf("Error: the program is empty.\n");
         *size_ptr = 0;
         return NULL;
 
@@ -1734,7 +1734,7 @@ void stackCallAnalysis(LabeledStatement **stmts, int size)
             {
                 printf("Waring, ");
                 printInstruction(stmts[i]->inst);
-                printf(" may be an out of bounds pull call.\n");
+                printf(" may have an out of bounds stack call.\n");
             }
         }
     }

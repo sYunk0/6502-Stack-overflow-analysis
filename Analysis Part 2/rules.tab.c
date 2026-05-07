@@ -1516,7 +1516,7 @@ int main(int argc, char** argv)
 
         freeLabeledStatements(analysis_stmts,size);
     }
-    printf("\nDone.\n");
+    //printf("\nDone.\n");
     return 0;
 }
 

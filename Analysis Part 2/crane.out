@@ -1,7 +1,5 @@
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
-Waring, Instruction(PHA) @ line: 277 may be an out of bounds pull call.
-Waring, Instruction(PHA) @ line: 296 may be an out of bounds pull call.
-Waring, Instruction(PLA) @ line: 313 may be an out of bounds pull call.
-Waring, Instruction(RTS) @ line: 314 may be an out of bounds pull call.
-
-Done.
+Waring, Instruction(PHA) @ line: 277 may have an out of bounds stack call.
+Waring, Instruction(PHA) @ line: 296 may have an out of bounds stack call.
+Waring, Instruction(PLA) @ line: 313 may have an out of bounds stack call.
+Waring, Instruction(RTS) @ line: 314 may have an out of bounds stack call.
